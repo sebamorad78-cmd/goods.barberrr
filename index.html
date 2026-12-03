@@ -313,7 +313,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .hol-sky{ position:absolute; inset:0; width:100%; height:100%; z-index:1; opacity:0; animation:holFade 1s ease .15s both; }
   @keyframes holFade{ from{ opacity:0 } to{ opacity:1 } }
   .hol-fly{ animation:holFlyAcross 9s ease-in-out infinite; }
-  @keyframes holFlyAcross{ 0%{ transform:translate(-26%,5%) } 50%{ transform:translate(2%,-4%) } 100%{ transform:translate(30%,6%) } }
+  @keyframes holFlyAcross{ 0%{ transform:translate(-6%,5%) } 50%{ transform:translate(12%,-4%) } 100%{ transform:translate(30%,6%) } }
   .hol-bob{ animation:holBob 2.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
   @keyframes holBob{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-5px) } }
   .hol-nose{ animation:holNoseP 1.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
@@ -327,8 +327,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   /* --- Gorrito de Papá Noel en botones y en el logo de la intro (desde la semana del 15) --- */
   .has-santa-hat{ position:relative; overflow:visible; }
-  .santa-hat{ position:absolute; top:-12px; left:-10px; width:30px; height:23px; z-index:4; pointer-events:none;
-    transform:rotate(-18deg); transform-origin:bottom right; filter:drop-shadow(0 2px 5px rgba(0,0,0,.3)); }
+  .santa-hat{ position:absolute; top:-15px; left:-7px; width:42px; height:32px; z-index:4; pointer-events:none;
+    transform:rotate(-16deg); transform-origin:bottom right; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
   .cine-crest{ position:relative; display:inline-block; }
   .cine-crest .santa-hat{ width:48px; height:36px; top:-20px; left:-12px; }
 
@@ -1770,6 +1770,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function runHolidayIntro(onDone){
     const hol = document.getElementById('holidayIntro');
     if (!hol || holBusy) { if (onDone) onDone(); return; }
+    // El saludo cinematográfico se muestra una sola vez por visita; después va directo a elegir horario.
+    try { if (sessionStorage.getItem('hol_greet_seen') === '1') { if (onDone) onDone(); return; } sessionStorage.setItem('hol_greet_seen', '1'); } catch(e){}
     holBusy = true;
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     buildHolidayFx(hol, { snow:24, fallH:(window.innerHeight || 800) + 'px' }); // nieve (sin bokeh: esta escena usa estrellas + luna)
