@@ -242,6 +242,104 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #cineThanks{ display:none; }
   #cineThanks.cine-play{ display:flex; }
 
+  /* ======================= CINEMATOGRAFÍA DE FIESTAS ======================= */
+  /* Momento de bienvenida a pantalla completa + cartel dentro de la sección Fiestas.
+     Escena nocturna cálida: luces doradas desenfocadas (bokeh), nieve, gorro de goods,
+     mano saludando y el saludo "¡Felices Fiestas! Gracias por elegirnos". */
+  :root{ --hol-gold:#E9C987; --hol-gold-2:#F6E4B6; }
+  .hol-fx{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .hol-boke{ position:absolute; border-radius:50%; opacity:0;
+    background:radial-gradient(circle at 38% 36%, var(--bc,#F6E4B6) 0%, var(--bc2,#E9C987) 42%, rgba(233,201,135,0) 72%);
+    animation:holBokeIn 1.3s ease forwards, holFloat var(--fd,9s) ease-in-out infinite;
+    animation-delay:var(--din,0s), var(--din,0s); }
+  @keyframes holBokeIn{ to{ opacity:var(--op,.4); } }
+  @keyframes holFloat{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(var(--mx,8px),var(--my,-12px)) scale(1.06); } }
+  .hol-flake{ position:absolute; top:-16px; border-radius:50%; background:#fff; box-shadow:0 0 6px rgba(255,255,255,.8);
+    animation:holFall var(--sd,10s) linear infinite; animation-delay:var(--sdl,0s); opacity:0; }
+  @keyframes holFall{ 0%{transform:translate(0,-16px);opacity:0} 8%{opacity:var(--so,.9)} 92%{opacity:var(--so,.9)} 100%{transform:translate(var(--sx,14px),var(--sh,420px));opacity:0} }
+  /* crest = logo de goods con gorro de Papá Noel */
+  .hol-crest{ position:relative; display:block; }
+  .hol-crest .hol-logo{ display:block; width:100%; height:100%; }
+  .hol-crest .hol-hat{ position:absolute; left:50%; top:-14%; width:118%; height:auto; transform:translateX(-56%) rotate(-3deg);
+    transform-origin:60% 80%; animation:holHatSway 3.6s ease-in-out 1.3s infinite; }
+  @keyframes holHatSway{ 0%,100%{ transform:translateX(-56%) rotate(-3deg);} 50%{ transform:translateX(-56%) rotate(1.5deg);} }
+  .hol-wave{ transform-origin:50% 92%; filter:drop-shadow(0 8px 20px rgba(0,0,0,.4)) drop-shadow(0 0 22px rgba(246,228,182,.18)); }
+  .hol-wave .wv{ transform-origin:50% 92%; animation:holWave 1.25s ease-in-out 2s infinite; }
+  @keyframes holWave{ 0%,100%{ transform:rotate(-16deg);} 50%{ transform:rotate(16deg);} }
+  .hol-title{ font-family:'Bodoni Moda',Georgia,serif; font-weight:500; line-height:.98; letter-spacing:.005em;
+    background:linear-gradient(176deg,#FFFDF6 6%,#F6E4B6 48%,#E3B964 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 2px 40px rgba(233,201,135,.18); }
+  .hol-eyebrow{ font-family:'JetBrains Mono',monospace; letter-spacing:.42em; text-transform:uppercase; color:var(--hol-gold); }
+
+  /* ---- Intro a pantalla completa ---- */
+  #holidayIntro{ display:none; }
+  #holidayIntro.hol-play{ display:flex; }
+  .hol-intro{ position:fixed; inset:0; z-index:605; overflow:hidden; cursor:pointer;
+    flex-direction:column; align-items:center; justify-content:center; transition:opacity .7s ease;
+    background:
+      radial-gradient(120% 85% at 50% 118%, rgba(226,123,58,.42) 0%, rgba(176,74,30,.16) 26%, rgba(10,16,30,0) 52%),
+      radial-gradient(135% 120% at 50% 34%, #1b2c4e 0%, #132240 32%, #0b1428 60%, #060b17 100%); }
+  .hol-intro.hol-out{ opacity:0; pointer-events:none; }
+  .hol-intro::after{ content:""; position:absolute; inset:0; pointer-events:none; z-index:7;
+    background:radial-gradient(130% 115% at 50% 46%, rgba(0,0,0,0) 48%, rgba(3,5,10,.55) 82%, rgba(2,3,8,.86) 100%); }
+  .hol-intro .hol-fx-boke{ z-index:1; } .hol-intro .hol-fx-snow{ z-index:2; }
+  .hol-sweep{ position:absolute; inset:0; z-index:3; mix-blend-mode:screen; pointer-events:none; overflow:hidden; }
+  .hol-sweep::before{ content:""; position:absolute; top:-40%; left:-30%; width:60%; height:180%;
+    background:linear-gradient(90deg, rgba(246,228,182,0) 0%, rgba(246,228,182,.12) 48%, rgba(246,228,182,0) 100%);
+    transform:rotate(14deg) translateX(-60vw); animation:holSweep 3.4s ease-in-out .5s 1 forwards; }
+  @keyframes holSweep{ 0%{transform:rotate(14deg) translateX(-60vw);opacity:0} 18%{opacity:1} 82%{opacity:1} 100%{transform:rotate(14deg) translateX(150vw);opacity:0} }
+  .hol-stage{ position:relative; z-index:8; display:flex; flex-direction:column; align-items:center; text-align:center; padding:24px; }
+  .hol-intro .hol-crest{ width:94px; height:120px; opacity:0; transform:translateY(10px) scale(.86);
+    animation:holCrestIn .9s cubic-bezier(.2,.8,.2,1) .35s forwards; filter:drop-shadow(0 14px 30px rgba(0,0,0,.45)); }
+  @keyframes holCrestIn{ to{ opacity:1; transform:none; } }
+  .hol-intro .hol-eyebrow{ margin-top:26px; font-size:12px; opacity:0; animation:holRise .7s ease .7s forwards; }
+  .hol-intro .hol-title{ margin-top:14px; font-size:clamp(40px,8vw,82px); opacity:0; transform:translateY(14px);
+    animation:holRise .9s cubic-bezier(.2,.8,.2,1) .95s forwards; }
+  .hol-intro .hol-sub{ margin-top:18px; font-family:'Manrope',sans-serif; font-weight:600; font-size:clamp(15px,2.4vw,19px);
+    color:#E7EEF8; opacity:0; transform:translateY(10px); animation:holRise .8s ease 1.45s forwards; }
+  .hol-intro .hol-sub b{ color:var(--hol-gold-2); font-weight:700; }
+  .hol-intro .hol-rule{ margin-top:24px; height:2px; width:0; border-radius:2px;
+    background:linear-gradient(90deg, rgba(233,201,135,0), var(--hol-gold), rgba(233,201,135,0));
+    animation:holRule .7s ease 1.75s forwards; }
+  @keyframes holRule{ to{ width:min(240px,62vw);} }
+  @keyframes holRise{ to{ opacity:1; transform:none; } }
+  .hol-intro .hol-wave{ position:absolute; right:clamp(18px,9vw,150px); bottom:clamp(96px,22vh,200px); width:86px; height:103px;
+    opacity:0; transform:translateY(8px); animation:holRise .6s ease 1.7s forwards; }
+  .hol-intro .hol-skip{ position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:rgba(238,242,247,.42); opacity:0; animation:holRise .5s ease 2.2s forwards; }
+
+  /* ---- Cartel dentro de la sección Fiestas ---- */
+  .hol-band{ position:relative; overflow:hidden; border-radius:6px; margin-bottom:20px;
+    border:1px solid rgba(233,201,135,.26); box-shadow:0 26px 60px -24px rgba(7,16,40,.6);
+    background:
+      radial-gradient(120% 120% at 50% 128%, rgba(226,123,58,.30) 0%, rgba(176,74,30,.12) 30%, rgba(10,16,30,0) 56%),
+      radial-gradient(135% 150% at 70% 8%, #1b2c4e 0%, #132240 34%, #0b1428 64%, #07122a 100%);
+    display:flex; align-items:center; gap:22px; padding:26px 30px; min-height:132px; }
+  .hol-band::after{ content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+    background:radial-gradient(120% 130% at 50% 50%, rgba(0,0,0,0) 62%, rgba(4,7,14,.5) 100%); }
+  .hol-band > *{ position:relative; z-index:3; }
+  .hol-band .hol-crest{ width:58px; height:74px; flex:none; filter:drop-shadow(0 10px 22px rgba(0,0,0,.4)); }
+  .hol-band-txt{ flex:1 1 auto; min-width:0; }
+  .hol-band .hol-eyebrow{ font-size:11px; }
+  .hol-band .hol-title{ margin-top:6px; font-size:clamp(30px,5.2vw,46px); }
+  .hol-band .hol-sub{ margin-top:8px; font-family:'Manrope',sans-serif; font-weight:600; font-size:15px; color:#E7EEF8; }
+  .hol-band .hol-sub b{ color:var(--hol-gold-2); font-weight:700; }
+  .hol-band .hol-wave{ width:62px; height:74px; flex:none; }
+  @media (max-width:560px){
+    .hol-band{ flex-wrap:wrap; gap:14px; padding:22px; min-height:0; }
+    .hol-band .hol-wave{ position:absolute; right:18px; top:18px; width:46px; height:55px; }
+    .hol-band .hol-title{ font-size:32px; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .hol-boke, .hol-flake, .hol-wave .wv, .hol-crest .hol-hat, .hol-sweep{ animation:none !important; }
+    .hol-sweep{ display:none; }
+    .hol-intro .hol-crest, .hol-intro .hol-eyebrow, .hol-intro .hol-title, .hol-intro .hol-sub, .hol-intro .hol-rule, .hol-intro .hol-wave, .hol-intro .hol-skip{ opacity:1 !important; transform:none !important; }
+    .hol-intro .hol-rule{ width:min(240px,62vw) !important; }
+  }
+
   /* ---------- BOTÓN FLOTANTE DE WHATSAPP ---------- */
   .wa-float{
     position:fixed; right:20px; bottom:20px; z-index:190;
@@ -987,6 +1085,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="cine-skip">Toque para continuar</div>
 </div>
 
+<!-- Bienvenida cinematográfica de Fiestas — oculta hasta que la dispara el JS en temporada -->
+<div class="hol-intro" id="holidayIntro" role="presentation" aria-hidden="true">
+  <div class="hol-fx hol-fx-boke" data-boke></div>
+  <div class="hol-fx hol-fx-snow" data-snow></div>
+  <div class="hol-sweep"></div>
+  <div class="hol-stage">
+    <div class="hol-crest">
+      <svg class="hol-logo" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="9" y="3" width="42" height="23" rx="7" fill="#EEF2F7"/>
+        <rect x="15" y="21" width="4" height="6" fill="#0A1930"/><rect x="23" y="21" width="4" height="6" fill="#0A1930"/>
+        <rect x="31" y="21" width="4" height="6" fill="#0A1930"/><rect x="39" y="21" width="4" height="6" fill="#0A1930"/>
+        <circle cx="30" cy="40" r="13" fill="#EEF2F7"/>
+        <text x="30" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#0A1930">8</text>
+        <rect x="13" y="52" width="34" height="26" rx="9" fill="#EEF2F7"/>
+        <rect x="18" y="62" width="24" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
+        <rect x="18" y="68" width="16" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
+      </svg>
+      <svg class="hol-hat" viewBox="0 0 86 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="holHatR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8564F"/><stop offset="1" stop-color="#B9322E"/></linearGradient></defs>
+        <path d="M14 44 C16 28 30 12 56 8 C70 6 80 12 74 22 C66 36 44 44 20 46 C16 46 13 46 14 44 Z" fill="url(#holHatR)"/>
+        <path d="M13 43 C30 40 30 52 14 54 C8 54 7 44 13 43 Z" fill="#F6F8FB"/>
+        <ellipse cx="74" cy="12" rx="8" ry="8" fill="#F6F8FB"/>
+      </svg>
+    </div>
+    <div class="hol-eyebrow">goods · Barber Studio</div>
+    <h2 class="hol-title">¡Felices<br>Fiestas!</h2>
+    <div class="hol-sub">Gracias por elegirnos. <b>Nos vemos en la silla.</b></div>
+    <div class="hol-rule"></div>
+  </div>
+  <svg class="hol-wave" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g class="wv">
+      <rect x="27" y="22" width="7.2" height="34" rx="3.6" fill="#F6F8FB"/>
+      <rect x="35" y="17" width="7.4" height="39" rx="3.7" fill="#F6F8FB"/>
+      <rect x="43.2" y="19" width="7.4" height="37" rx="3.7" fill="#F6F8FB"/>
+      <rect x="51.4" y="24" width="7" height="32" rx="3.5" fill="#F6F8FB"/>
+      <rect x="25" y="44" width="36" height="26" rx="13" fill="#F6F8FB"/>
+      <path d="M26 52 C19 50 15 55 18 60 C20 63 25 64 29 63 Z" fill="#F6F8FB"/>
+      <rect x="25" y="64" width="36" height="10" rx="5" fill="#fff"/>
+      <path d="M26 72 L60 72 L57 90 C57 93 54 94 51 94 L35 94 C32 94 29 93 29 90 Z" fill="#C0352F"/>
+    </g>
+  </svg>
+  <div class="hol-skip">Toque para continuar</div>
+</div>
+
 <div class="scrim" id="scrim"></div>
 <nav class="mobile-menu" id="mobileMenu">
   <button class="menu-close" id="menuClose" aria-label="Cerrar menú">&times;</button>
@@ -1266,6 +1408,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <p>Navidad y Año Nuevo son los días que más se llenan. Mirá cuántos lugares quedan y asegurá el tuyo.</p>
       </div>
+
+      <!-- Cartel cinematográfico de Fiestas (las luces y la nieve se arman por JS) -->
+      <div class="hol-band" id="holidayBand">
+        <div class="hol-fx hol-fx-boke" data-boke></div>
+        <div class="hol-fx hol-fx-snow" data-snow></div>
+        <div class="hol-crest">
+          <svg class="hol-logo" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="9" y="3" width="42" height="23" rx="7" fill="#EEF2F7"/>
+            <rect x="15" y="21" width="4" height="6" fill="#0A1930"/><rect x="23" y="21" width="4" height="6" fill="#0A1930"/>
+            <rect x="31" y="21" width="4" height="6" fill="#0A1930"/><rect x="39" y="21" width="4" height="6" fill="#0A1930"/>
+            <circle cx="30" cy="40" r="13" fill="#EEF2F7"/>
+            <text x="30" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#0A1930">8</text>
+            <rect x="13" y="52" width="34" height="26" rx="9" fill="#EEF2F7"/>
+            <rect x="18" y="62" width="24" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
+            <rect x="18" y="68" width="16" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
+          </svg>
+          <svg class="hol-hat" viewBox="0 0 86 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="holHatR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8564F"/><stop offset="1" stop-color="#B9322E"/></linearGradient></defs>
+            <path d="M14 44 C16 28 30 12 56 8 C70 6 80 12 74 22 C66 36 44 44 20 46 C16 46 13 46 14 44 Z" fill="url(#holHatR2)"/>
+            <path d="M13 43 C30 40 30 52 14 54 C8 54 7 44 13 43 Z" fill="#F6F8FB"/>
+            <ellipse cx="74" cy="12" rx="8" ry="8" fill="#F6F8FB"/>
+          </svg>
+        </div>
+        <div class="hol-band-txt">
+          <div class="hol-eyebrow">goods · Barber Studio</div>
+          <div class="hol-title">¡Felices Fiestas!</div>
+          <div class="hol-sub">Gracias por elegirnos. <b>Nos vemos en la silla.</b></div>
+        </div>
+        <svg class="hol-wave" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g class="wv">
+            <rect x="27" y="22" width="7.2" height="34" rx="3.6" fill="#F6F8FB"/>
+            <rect x="35" y="17" width="7.4" height="39" rx="3.7" fill="#F6F8FB"/>
+            <rect x="43.2" y="19" width="7.4" height="37" rx="3.7" fill="#F6F8FB"/>
+            <rect x="51.4" y="24" width="7" height="32" rx="3.5" fill="#F6F8FB"/>
+            <rect x="25" y="44" width="36" height="26" rx="13" fill="#F6F8FB"/>
+            <path d="M26 52 C19 50 15 55 18 60 C20 63 25 64 29 63 Z" fill="#F6F8FB"/>
+            <rect x="25" y="64" width="36" height="10" rx="5" fill="#fff"/>
+            <path d="M26 72 L60 72 L57 90 C57 93 54 94 51 94 L35 94 C32 94 29 93 29 90 Z" fill="#C0352F"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="fiesta-cards" id="fiestaCards"></div>
     </div>
 
@@ -1452,12 +1636,83 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 (function(){
   "use strict";
 
+  /* ---------- Cinematografía de Fiestas: luces (bokeh) + nieve ----------
+     Rellena las capas .hol-fx de un contenedor. Se reutiliza para la intro
+     a pantalla completa y para el cartel dentro de la sección Fiestas. */
+  function buildHolidayFx(root, opts){
+    if (!root) return;
+    opts = opts || {};
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const bokeEl = root.querySelector('[data-boke]'), snowEl = root.querySelector('[data-snow]');
+    const GCOL = [['#FBEFCB','#E9C987'],['#FFF6DE','#F0CE86'],['#F7D79A','#E0A857'],['#FCEBD0','#EBC06B']];
+    if (bokeEl){
+      const n = opts.boke || 16, maxSz = opts.bokeMax || 86;
+      let h = '';
+      for (let i = 0; i < n; i++){
+        const sz = (18 + Math.random()*(maxSz-18)).toFixed(0);
+        const c = GCOL[i % GCOL.length];
+        const op = (0.14 + Math.random()*0.34).toFixed(2);
+        const blur = (4 + Math.random()*12).toFixed(1);
+        const din = reduce ? '0s' : (Math.random()*1.2).toFixed(2) + 's';
+        h += '<span class="hol-boke" style="width:' + sz + 'px;height:' + sz + 'px;left:' + (Math.random()*100).toFixed(1) +
+          '%;top:' + (Math.random()*100).toFixed(1) + '%;--bc:' + c[0] + ';--bc2:' + c[1] + ';--op:' + op +
+          ';filter:blur(' + blur + 'px);--mx:' + ((Math.random()*2-1)*20).toFixed(0) + 'px;--my:' + (-(8+Math.random()*18)).toFixed(0) +
+          'px;--fd:' + (7 + Math.random()*7).toFixed(1) + 's;--din:' + din + (reduce ? ';opacity:' + op : '') + '"></span>';
+      }
+      bokeEl.innerHTML = h;
+    }
+    if (snowEl){
+      const n = opts.snow || 30, fallH = opts.fallH || '420px';
+      let h = '';
+      for (let i = 0; i < n; i++){
+        const sz = (1.4 + Math.random()*3).toFixed(1);
+        const dur = (8 + Math.random()*9).toFixed(1);
+        const so = (0.4 + Math.random()*0.55).toFixed(2);
+        const rstatic = reduce ? ('top:' + (Math.random()*95).toFixed(1) + '%;opacity:' + so + ';') : '';
+        h += '<span class="hol-flake" style="width:' + sz + 'px;height:' + sz + 'px;left:' + (Math.random()*100).toFixed(1) + '%;' +
+          rstatic + '--sx:' + ((Math.random()*2-1)*30).toFixed(0) + 'px;--sd:' + dur + 's;--sdl:' + (-Math.random()*dur).toFixed(1) +
+          's;--so:' + so + ';--sh:' + fallH + '"></span>';
+      }
+      snowEl.innerHTML = h;
+    }
+  }
+
+  // Reproduce la bienvenida de Fiestas a pantalla completa
+  function runHolidayIntro(hol, reduce){
+    buildHolidayFx(hol, { boke:17, snow:34, bokeMax:92, fallH:(window.innerHeight || 800) + 'px' });
+    hol.classList.add('hol-play');
+    hol.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    let dismissed = false;
+    function dismiss(){
+      if (dismissed) return;
+      dismissed = true;
+      hol.classList.add('hol-out');
+      document.documentElement.style.overflow = '';
+      setTimeout(() => { hol.classList.remove('hol-play', 'hol-out'); hol.setAttribute('aria-hidden','true'); }, 760);
+    }
+    hol.addEventListener('click', dismiss);
+    setTimeout(dismiss, reduce ? 3400 : 5200); // se disuelve sola tras el saludo
+  }
+
   /* ---------- Intro cinematográfica ---------- */
   (function cinematicIntro(){
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // En temporada de Fiestas mostramos la bienvenida festiva una vez por sesión del navegador
+    const hol = document.getElementById('holidayIntro');
+    const inSeason = hol && localDateKey(new Date()) <= '2026-12-31';
+    let seen = false; try { seen = sessionStorage.getItem('hol_seen') === '1'; } catch(e){}
+    if (inSeason && !seen){
+      try { sessionStorage.setItem('hol_seen', '1'); } catch(e){}
+      const ci = document.getElementById('cineIntro'); // ocultamos la intro clásica para que no quede atrás
+      if (ci) ci.style.display = 'none';
+      runHolidayIntro(hol, reduce);
+      return;
+    }
+    // Intro clásica de goods
     const intro = document.getElementById('cineIntro');
     if (!intro) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced){
+    if (reduce){
       intro.style.display = 'none';
       return;
     }
@@ -2230,6 +2485,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     banner.classList.remove('fiesta-hide');
     fiestasEl.classList.remove('fiesta-hide');
+
+    // Cartel cinematográfico de la sección: luces doradas + nieve
+    buildHolidayFx(document.getElementById('holidayBand'), { boke:12, snow:16, bokeMax:70, fallH:'200px' });
 
     // Contador en el banner
     function renderCountdown(){
