@@ -838,6 +838,82 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .btn::after{display:none;}
   }
 </style>
+
+<!-- ===== Fiestas (Navidad / Año Nuevo) — agregado, no toca el resto ===== -->
+<style>
+  :root{ --fg-gold:#E6C988; --fg-gold-soft:rgba(230,201,136,.16); }
+  .fiesta-hide{ display:none !important; }
+
+  /* Banner dentro del hero */
+  .xmas-banner{
+    display:flex; align-items:center; gap:14px; width:100%;
+    margin:0 0 26px; padding:13px 18px; border-radius:14px;
+    background:linear-gradient(100deg, rgba(18,38,66,.92), rgba(10,25,48,.78));
+    border:1px solid var(--fg-gold-soft);
+    box-shadow:0 14px 40px -24px rgba(0,0,0,.7);
+    backdrop-filter:blur(6px);
+  }
+  .xmas-ico{ flex:none; width:34px; height:34px; display:grid; place-items:center;
+    border-radius:50%; background:var(--fg-gold-soft); color:var(--fg-gold); }
+  .xmas-ico svg{ width:18px; height:18px; }
+  .xmas-text{ display:flex; flex-direction:column; line-height:1.3; min-width:0; }
+  .xmas-text b{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--fg-gold); }
+  .xmas-text span{ font-size:14px; color:var(--paper); opacity:.92; }
+  .xmas-text em{ font-style:normal; color:var(--fg-gold); font-weight:600; }
+  .xmas-cta{ margin-left:auto; flex:none; padding:9px 18px; border-radius:40px;
+    background:var(--fg-gold); color:#2a1f08; font-size:13px; font-weight:700; letter-spacing:.02em;
+    white-space:nowrap; transition:transform .2s ease, box-shadow .2s ease; }
+  .xmas-cta:hover{ transform:translateY(-1px); box-shadow:0 10px 24px -10px rgba(230,201,136,.7); }
+  @media (max-width:560px){
+    .xmas-banner{ flex-wrap:wrap; gap:10px 12px; padding:14px; }
+    .xmas-cta{ margin-left:0; width:100%; text-align:center; }
+  }
+
+  /* Bloque de tarjetas en la sección de reservas */
+  .fiestas{ margin:0 0 30px; }
+  .fiestas-head{ text-align:center; margin-bottom:20px; }
+  .fiestas-kicker{ display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--fg-gold); }
+  .fiestas-kicker svg{ width:14px; height:14px; }
+  .fiestas-head h3{ font-family:'Bodoni Moda',serif; font-size:clamp(22px,4vw,30px); margin:8px 0 6px; color:var(--ink); }
+  .fiestas-head p{ font-size:14.5px; color:#57627a; max-width:460px; margin:0 auto; }
+  .fiesta-cards{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  @media (max-width:620px){ .fiesta-cards{ grid-template-columns:1fr; } }
+  .fiesta-card{ position:relative; overflow:hidden; border-radius:18px; padding:22px;
+    background:linear-gradient(155deg, #14345C 0%, #0A1930 70%);
+    border:1px solid rgba(230,201,136,.28); color:var(--paper);
+    box-shadow:0 24px 50px -28px rgba(10,25,48,.6); }
+  .fiesta-card::after{ content:""; position:absolute; top:-40%; right:-20%; width:220px; height:220px;
+    background:radial-gradient(circle, rgba(230,201,136,.18), transparent 65%); pointer-events:none; }
+  .fc-top{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .fc-emoji{ font-size:26px; line-height:1; }
+  .fc-top b{ display:block; font-family:'Bodoni Moda',serif; font-size:21px; }
+  .fc-top span{ font-size:12.5px; color:var(--blue-light); }
+  .fc-avail{ display:flex; align-items:baseline; gap:8px; }
+  .fc-num{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:30px; color:var(--fg-gold);
+    font-variant-numeric:tabular-nums; }
+  .fc-avail small{ font-size:13px; color:var(--paper); opacity:.85; }
+  .fc-bar{ height:6px; border-radius:6px; background:rgba(238,242,247,.14); overflow:hidden; margin:12px 0 18px; }
+  .fc-bar i{ display:block; height:100%; border-radius:6px;
+    background:linear-gradient(90deg, var(--fg-gold), #f3e2b4); transition:width .6s ease; }
+  .fiesta-card.soldout .fc-num{ color:#f0b8b4; }
+  .fiesta-card.soldout .fc-bar i{ background:#8f1f18; }
+  .fc-btn{ width:100%; padding:13px; border-radius:40px; border:0; cursor:pointer;
+    background:var(--fg-gold); color:#2a1f08; font-size:14px; font-weight:700; letter-spacing:.02em;
+    transition:transform .2s ease, box-shadow .2s ease; }
+  .fc-btn:hover{ transform:translateY(-1px); box-shadow:0 12px 26px -10px rgba(230,201,136,.7); }
+  .fc-btn:disabled{ background:rgba(238,242,247,.2); color:var(--paper); opacity:.6; cursor:default; transform:none; box-shadow:none; }
+
+  /* Las fechas de Fiestas se destacan en el selector de días */
+  .chip-date.holiday{ position:relative; border-color:var(--fg-gold); box-shadow:inset 0 0 0 1px var(--fg-gold); }
+  .chip-date.holiday .chip-fiesta{ position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+    background:var(--fg-gold); color:#2a1f08; font-size:9px; font-weight:700; letter-spacing:.04em;
+    padding:2px 7px; border-radius:20px; white-space:nowrap; text-transform:uppercase;
+    font-family:'JetBrains Mono',monospace; }
+  .chip-date.holiday.active{ background:var(--ink); }
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -940,6 +1016,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="barber-pole-cap"></div>
   </div>
   <div class="wrap hero-inner">
+    <div class="xmas-banner fiesta-hide" id="xmasBanner">
+      <span class="xmas-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 4.9L18 4.8l-2.1 4.4 4.9 1-4.9 1 2.1 4.4-4.4-2.1L12 22l-1.6-4.5-4.4 2.1 2.1-4.4-4.9-1 4.9-1L5.9 4.8l4.5 2.1z"/></svg></span>
+      <div class="xmas-text">
+        <b>Turnos de Fiestas</b>
+        <span>Asegurá tu corte para Navidad y Año Nuevo · <em id="xmasCountdown"></em></span>
+      </div>
+      <a href="#turnos" class="xmas-cta">Reservar</a>
+    </div>
     <p class="eyebrow">Barbería de autor — Mar del Plata</p>
     <h1><span class="mask"><span class="ln">El oficio del</span></span><span class="mask"><span class="ln"><em>buen corte.</em></span></span></h1>
     <p class="hero-sub">Cuatro barberos, un solo estándar. Cortes de precisión, afeitado a navaja y un ambiente pensado para que el turno sea lo mejor de tu semana.</p>
@@ -1148,6 +1232,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="section-head reveal">
       <h2>Sacá tu turno</h2>
       <p>Elegí barbero, día y horario. Cada barbero tiene sus propios horarios según el día.</p>
+    </div>
+
+    <div class="fiestas fiesta-hide reveal" id="fiestas">
+      <div class="fiestas-head">
+        <span class="fiestas-kicker"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 4.9L18 4.8l-2.1 4.4 4.9 1-4.9 1 2.1 4.4-4.4-2.1L12 22l-1.6-4.5-4.4 2.1 2.1-4.4-4.9-1 4.9-1L5.9 4.8l4.5 2.1z"/></svg> Fiestas 2026</span>
+        <h3>Reservá para Navidad y Año Nuevo</h3>
+        <p>Son los días que más se llenan. Asegurá tu lugar antes de que se agoten.</p>
+      </div>
+      <div class="fiesta-cards" id="fiestaCards"></div>
     </div>
 
     <div class="booking-shell reveal">
@@ -1527,6 +1620,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
       added++;
     }
+    // Fiestas: 24 y 31 de diciembre quedan fuera de la ventana normal,
+    // pero se agregan igual para que se puedan reservar (si todavía no pasaron).
+    const todayK = localDateKey(new Date());
+    [['2026-12-24','Navidad'], ['2026-12-31','Año Nuevo']].forEach(([key, label]) => {
+      if (key < todayK || days.some(x => x.key === key)) return;
+      const pp = key.split('-').map(Number);
+      const cand = new Date(pp[0], pp[1]-1, pp[2]);
+      if (cand.getDay() === 0) return;
+      days.push({ key, dow: dowShort[cand.getDay()], day: cand.getDate(), month: cand.toLocaleDateString('es-AR', {month:'short'}), holiday: label });
+    });
     return days;
   }
   const DAYS = buildDays();
@@ -1628,9 +1731,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   DAYS.forEach(d => {
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = 'chip-date';
+    el.className = 'chip-date' + (d.holiday ? ' holiday' : '');
     el.dataset.key = d.key;
-    el.innerHTML = '<div class="d">'+d.dow+'</div><div class="n">'+d.day+'</div><div class="d">'+d.month+'</div>';
+    el.innerHTML = (d.holiday ? '<span class="chip-fiesta">'+d.holiday+'</span>' : '') + '<div class="d">'+d.dow+'</div><div class="n">'+d.day+'</div><div class="d">'+d.month+'</div>';
     el.addEventListener('click', () => {
       state.date = d;
       document.querySelectorAll('.chip-date').forEach(c => c.classList.remove('active'));
@@ -2080,6 +2183,113 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   } catch(err){
     console.error('Goods: no se pudieron activar las mejoras de reserva:', err);
   }
+
+
+  /* ===================== FIESTAS: banner, contador y escasez real ===================== */
+  (function fiestasInit(){
+    const SEASON_END = '2026-12-31';
+    if (localDateKey(new Date()) > SEASON_END) return; // terminada la temporada, no se muestra
+
+    const banner = document.getElementById('xmasBanner');
+    const fiestasEl = document.getElementById('fiestas');
+    const cardsWrap = document.getElementById('fiestaCards');
+    const cdEl = document.getElementById('xmasCountdown');
+    if (!banner || !fiestasEl || !cardsWrap) return;
+
+    const HOLIDAYS = [
+      { key:'2026-12-24', label:'Navidad',   sub:'Jueves 24 de diciembre', emoji:'🎄' },
+      { key:'2026-12-31', label:'Año Nuevo', sub:'Jueves 31 de diciembre', emoji:'🥂' },
+    ].filter(h => h.key >= localDateKey(new Date()));
+    if (!HOLIDAYS.length) return;
+
+    banner.classList.remove('fiesta-hide');
+    fiestasEl.classList.remove('fiesta-hide');
+
+    // Contador en el banner
+    function renderCountdown(){
+      const now = new Date();
+      const t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const nav = new Date(2026,11,24), ny = new Date(2026,11,31);
+      const target = t <= nav ? nav : ny;
+      const name = t <= nav ? 'Navidad' : 'Año Nuevo';
+      const diff = Math.round((target - t) / 86400000);
+      if (!cdEl) return;
+      cdEl.textContent = diff <= 0 ? '¡' + name + ' es hoy!' : 'faltan ' + diff + (diff === 1 ? ' día' : ' días') + ' para ' + name;
+    }
+    renderCountdown();
+
+    // Dibuja las tarjetas (con lugares provisorios hasta que lleguen los reales)
+    cardsWrap.innerHTML = HOLIDAYS.map(h => (
+      '<article class="fiesta-card" data-key="' + h.key + '">' +
+        '<div class="fc-top"><span class="fc-emoji">' + h.emoji + '</span>' +
+          '<div><b>' + h.label + '</b><span>' + h.sub + '</span></div></div>' +
+        '<div class="fc-avail"><span class="fc-num" data-num>·</span><small data-lbl>lugares disponibles</small></div>' +
+        '<div class="fc-bar"><i data-bar style="width:0%"></i></div>' +
+        '<button class="fc-btn" type="button">Reservar mi turno</button>' +
+      '</article>'
+    )).join('');
+
+    // Al tocar "Reservar": baja a la reserva y deja la fecha de Fiestas elegida
+    cardsWrap.querySelectorAll('.fiesta-card').forEach(card => {
+      const key = card.dataset.key;
+      card.querySelector('.fc-btn').addEventListener('click', () => {
+        const sec = document.getElementById('turnos');
+        if (sec) sec.scrollIntoView({ behavior:'smooth' });
+        const chip = datePicker.querySelector('.chip-date[data-key="' + key + '"]');
+        if (chip){ chip.click(); setTimeout(() => chip.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' }), 350); }
+      });
+    });
+
+    // Cuenta los lugares REALES libres de un día, sumando todos los barberos
+    async function freeSlotsFor(dateKey){
+      const pp = dateKey.split('-').map(Number);
+      const cand = new Date(pp[0], pp[1]-1, pp[2]);
+      const dow = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][cand.getDay()];
+      let total = 0, free = 0;
+      if (isBlockedDay(dateKey, null)) return { total:0, free:0 };
+      for (const b of BARBERS){
+        if (isBlockedDay(dateKey, b.id)) continue;
+        const times = getTimesForBarberDay(b.id, dow);
+        if (!times.length) continue;
+        let taken;
+        try { taken = await getStoredBooked(b.id, dateKey); } catch(e){ return null; }
+        times.forEach(t => { total++; if (!taken.has(t)) free++; });
+      }
+      return { total, free };
+    }
+
+    async function fillFiestas(){
+      for (const h of HOLIDAYS){
+        const card = cardsWrap.querySelector('.fiesta-card[data-key="' + h.key + '"]');
+        if (!card) continue;
+        const r = await freeSlotsFor(h.key);
+        if (!r) continue; // no se pudo leer: se deja lo anterior
+        const numEl = card.querySelector('[data-num]'), lblEl = card.querySelector('[data-lbl]'), barEl = card.querySelector('[data-bar]'), btn = card.querySelector('.fc-btn');
+        const pct = r.total ? Math.round(r.free / r.total * 100) : 0;
+        if (r.free <= 0){
+          card.classList.add('soldout');
+          numEl.textContent = 'Agotado'; numEl.style.fontSize = '20px';
+          lblEl.textContent = 'por este día'; barEl.style.width = '100%';
+          btn.disabled = true; btn.textContent = 'Sin lugares';
+        } else {
+          card.classList.remove('soldout');
+          numEl.textContent = r.free; numEl.style.fontSize = '';
+          lblEl.textContent = r.free === 1 ? 'lugar disponible' : 'lugares disponibles';
+          barEl.style.width = pct + '%';
+          btn.disabled = false; btn.textContent = 'Reservar mi turno';
+        }
+      }
+    }
+
+    // Espera a que Supabase esté listo, trae los lugares reales y se refresca solo
+    let tries = 0;
+    const t = setInterval(() => {
+      tries++;
+      if (supabase){ clearInterval(t); fillFiestas(); setInterval(fillFiestas, 60000); }
+      else if (tries > 40){ clearInterval(t); }
+    }, 500);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && supabase) fillFiestas(); });
+  })();
 
 })();
 </script>
