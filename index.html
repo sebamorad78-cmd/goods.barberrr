@@ -1176,6 +1176,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </g>
     </g></g>
   </svg>
+  <!-- Escena alternativa de Año Nuevo: cielo estrellado + fuegos artificiales (se arman por JS) -->
+  <svg class="hol-sky hol-sky-nye" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="holFwGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="holCityGlow" cx="50%" cy="100%" r="72%">
+        <stop offset="0" stop-color="#E9C987" stop-opacity=".30"/>
+        <stop offset="46%" stop-color="#C98A3E" stop-opacity=".10"/>
+        <stop offset="100%" stop-color="#C98A3E" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect x="0" y="330" width="1280" height="390" fill="url(#holCityGlow)"/>
+    <g class="hol-stars" data-stars-nye fill="#fff"></g>
+    <g class="nye-cine-fw" data-fw-nye></g>
+  </svg>
   <div class="hol-fx hol-fx-snow" data-snow></div>
   <div class="hol-stage hol-stage-low">
     <div class="hol-eyebrow">goods · Barber Studio</div>
@@ -1766,31 +1780,88 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   // Reproduce la cinematografía de Fiestas (Papá Noel volando) a pantalla completa.
   // Se dispara al elegir un día de Fiestas. onDone() se llama cuando empieza a cerrarse.
+  // Rellena un grupo SVG con estrellas tenues
+  function fillStars(host, n, maxY){
+    if (!host) return;
+    let s = '';
+    for (let i = 0; i < n; i++){
+      s += '<circle cx="' + (Math.random()*1280).toFixed(0) + '" cy="' + (Math.random()*(maxY||470)).toFixed(0) + '" r="' +
+        (Math.random()*1.4 + 0.3).toFixed(1) + '" opacity="' + (0.3 + Math.random()*0.6).toFixed(2) + '"/>';
+    }
+    host.innerHTML = s;
+  }
+
+  // Arma los fuegos artificiales a pantalla completa (escena de Año Nuevo)
+  function buildCineFireworks(host, reduce){
+    if (!host) return;
+    const COLORS = ['#F3D27A', '#F6E4B6', '#FBF4E2', '#9FC3EF', '#E9A6B8'];
+    const BURSTS = [
+      { x:300,  y:206, c:0, R:58, bd:'3.0s', dl:'0s'    },
+      { x:980,  y:176, c:1, R:52, bd:'3.4s', dl:'-1.2s' },
+      { x:640,  y:138, c:2, R:64, bd:'2.7s', dl:'-0.6s' },
+      { x:180,  y:330, c:3, R:40, bd:'3.1s', dl:'-2.0s' },
+      { x:1086, y:356, c:0, R:44, bd:'2.9s', dl:'-1.6s' },
+      { x:470,  y:300, c:4, R:34, bd:'3.3s', dl:'-2.4s' },
+      { x:820,  y:326, c:1, R:46, bd:'2.8s', dl:'-0.9s' }
+    ];
+    let html = '';
+    BURSTS.forEach(b => {
+      const col = COLORS[b.c]; let rays = ''; const N = 16;
+      for (let k = 0; k < N; k++){
+        const a = (k / N) * Math.PI * 2;
+        const x2 = (Math.cos(a)*b.R).toFixed(1), y2 = (Math.sin(a)*b.R).toFixed(1);
+        const xi = (Math.cos(a)*b.R*0.4).toFixed(1), yi = (Math.sin(a)*b.R*0.4).toFixed(1);
+        rays += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="1.6" stroke-linecap="round"/>';
+        rays += '<circle cx="' + x2 + '" cy="' + y2 + '" r="2" fill="' + col + '"/>';
+      }
+      rays += '<circle cx="0" cy="0" r="2.4" fill="#FBF4E2"/>';
+      const inner = reduce
+        ? '<g transform="scale(0.85)" style="opacity:.9"><g filter="url(#holFwGlow)">' + rays + '</g></g>'
+        : '<g class="nye-fw" style="--bd:' + b.bd + ';--bdl:' + b.dl + '"><g filter="url(#holFwGlow)">' + rays + '</g></g>';
+      html += '<g transform="translate(' + b.x + ',' + b.y + ')">' + inner + '</g>';
+    });
+    host.innerHTML = html;
+  }
+
   let holBusy = false;
-  function runHolidayIntro(onDone){
+  function runHolidayIntro(onDone, variant){
     const hol = document.getElementById('holidayIntro');
     if (!hol || holBusy) { if (onDone) onDone(); return; }
-    // El saludo cinematográfico se muestra una sola vez por visita; después va directo a elegir horario.
-    try { if (sessionStorage.getItem('hol_greet_seen') === '1') { if (onDone) onDone(); return; } sessionStorage.setItem('hol_greet_seen', '1'); } catch(e){}
+    const isNye = variant === 'nye';
+    // El saludo cinematográfico se muestra una sola vez por visita y por fecha;
+    // después va directo a elegir horario.
+    const seenKey = isNye ? 'hol_greet_seen_nye' : 'hol_greet_seen_xmas';
+    try { if (sessionStorage.getItem(seenKey) === '1') { if (onDone) onDone(); return; } sessionStorage.setItem(seenKey, '1'); } catch(e){}
     holBusy = true;
-    // Encuadre responsivo: en celular (angosto+alto) la cámara se acerca a la luna
-    // y al cruce de los renos; en pantallas anchas se usa la escena panorámica completa.
-    const sky = hol.querySelector('.hol-sky');
-    if (sky){
-      const narrow = window.innerWidth < 760;
-      sky.setAttribute('viewBox', narrow ? '452 18 760 702' : '0 0 1280 720');
-      sky.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-    }
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    buildHolidayFx(hol, { snow:24, fallH:(window.innerHeight || 800) + 'px' }); // nieve (sin bokeh: esta escena usa estrellas + luna)
-    const starHost = hol.querySelector('[data-stars]');
-    if (starHost){
-      let s = '';
-      for (let i = 0; i < 70; i++){
-        s += '<circle cx="' + (Math.random()*1280).toFixed(0) + '" cy="' + (Math.random()*470).toFixed(0) + '" r="' +
-          (Math.random()*1.4 + 0.3).toFixed(1) + '" opacity="' + (0.3 + Math.random()*0.6).toFixed(2) + '"/>';
+    const skyX = hol.querySelector('.hol-sky:not(.hol-sky-nye)');
+    const skyN = hol.querySelector('.hol-sky-nye');
+    // Texto del saludo según la fecha
+    const eb = hol.querySelector('.hol-stage .hol-eyebrow');
+    const ti = hol.querySelector('.hol-stage .hol-title');
+    const su = hol.querySelector('.hol-stage .hol-sub');
+    if (eb) eb.textContent = 'goods · Barber Studio';
+    if (isNye){
+      if (skyX) skyX.style.display = 'none';
+      if (skyN) skyN.style.display = '';
+      if (ti) ti.textContent = '¡Feliz Año Nuevo!';
+      if (su) su.innerHTML = 'Que tengas un gran 2027. <b>Nos vemos en la silla.</b>';
+      fillStars(hol.querySelector('[data-stars-nye]'), 80, 520);
+      buildCineFireworks(hol.querySelector('[data-fw-nye]'), reduce);
+      const snowHost = hol.querySelector('[data-snow]'); if (snowHost) snowHost.innerHTML = ''; // sin nieve sobre los fuegos
+    } else {
+      if (skyN) skyN.style.display = 'none';
+      if (skyX) skyX.style.display = '';
+      if (ti) ti.textContent = '¡Felices Fiestas!';
+      if (su) su.innerHTML = 'Gracias por elegirnos. <b>Nos vemos en la silla.</b>';
+      // Encuadre responsivo: en celular la cámara se acerca a la luna y al cruce de los renos.
+      if (skyX){
+        const narrow = window.innerWidth < 760;
+        skyX.setAttribute('viewBox', narrow ? '452 18 760 702' : '0 0 1280 720');
+        skyX.setAttribute('preserveAspectRatio', 'xMidYMid slice');
       }
-      starHost.innerHTML = s;
+      buildHolidayFx(hol, { snow:24, fallH:(window.innerHeight || 800) + 'px' });
+      fillStars(hol.querySelector('[data-stars]'), 70, 470);
     }
     hol.classList.add('hol-play');
     hol.setAttribute('aria-hidden', 'false');
@@ -2742,7 +2813,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           const chip = datePicker.querySelector('.chip-date[data-key="' + key + '"]');
           if (chip){ chip.click(); setTimeout(() => chip.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' }), 350); }
         };
-        runHolidayIntro(goToBooking);
+        const variant = card.classList.contains('nye') ? 'nye' : 'xmas';
+        runHolidayIntro(goToBooking, variant);
       });
     });
     decorateSantaHats(); // gorritos en los botones de Fiestas (si está activo)
