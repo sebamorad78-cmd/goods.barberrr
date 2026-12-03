@@ -839,90 +839,67 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 </style>
 
-<!-- ===== Fiestas (Navidad / Año Nuevo) — agregado, no toca el resto ===== -->
+<!-- ===== Fiestas (Navidad / Año Nuevo) — mismo lenguaje visual que el resto del sitio ===== -->
 <style>
-  :root{ --fg-gold:#E6C988; --fg-gold-soft:rgba(230,201,136,.16); }
   .fiesta-hide{ display:none !important; }
 
-  /* Banner dentro del hero */
-  .xmas-banner{
-    display:flex; align-items:center; gap:14px; width:100%;
-    margin:0 0 26px; padding:13px 18px; border-radius:14px;
-    background:linear-gradient(100deg, rgba(18,38,66,.92), rgba(10,25,48,.78));
-    border:1px solid var(--fg-gold-soft);
-    box-shadow:0 14px 40px -24px rgba(0,0,0,.7);
-    backdrop-filter:blur(6px);
+  /* Tira dentro del hero: sobria, con la tipografía mono del sitio */
+  .fiesta-strip{
+    display:flex; align-items:center; gap:14px 18px; width:100%;
+    margin:0 0 30px; padding:14px 18px; flex-wrap:wrap;
+    border:1px solid var(--line-dark); border-radius:2px;
+    background:rgba(238,242,247,0.04);
   }
-  .xmas-ico{ flex:none; width:34px; height:34px; display:grid; place-items:center;
-    border-radius:50%; background:var(--fg-gold-soft); color:var(--fg-gold); }
-  .xmas-ico svg{ width:18px; height:18px; }
-  .xmas-text{ display:flex; flex-direction:column; line-height:1.3; min-width:0; }
-  .xmas-text b{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--fg-gold); }
-  .xmas-text span{ font-size:14px; color:var(--paper); opacity:.92; }
-  .xmas-text em{ font-style:normal; color:var(--fg-gold); font-weight:600; }
-  .xmas-cta{ margin-left:auto; flex:none; padding:9px 18px; border-radius:40px;
-    background:var(--fg-gold); color:#2a1f08; font-size:13px; font-weight:700; letter-spacing:.02em;
-    white-space:nowrap; transition:transform .2s ease, box-shadow .2s ease; }
-  .xmas-cta:hover{ transform:translateY(-1px); box-shadow:0 10px 24px -10px rgba(230,201,136,.7); }
-  @media (max-width:560px){
-    .xmas-banner{ flex-wrap:wrap; gap:10px 12px; padding:14px; }
-    .xmas-cta{ margin-left:0; width:100%; text-align:center; }
+  .fs-eyebrow{ font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.18em;
+    text-transform:uppercase; color:var(--blue-light); white-space:nowrap; }
+  .fs-sep{ width:1px; align-self:stretch; background:var(--line-dark); }
+  .fs-text{ font-size:14px; color:var(--paper); opacity:0.9; min-width:0; }
+  .fs-text em{ font-style:normal; color:var(--blue-light); font-weight:600; }
+  .fs-cta{ margin-left:auto; display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--blue-accent); white-space:nowrap; transition:gap .2s ease; }
+  .fs-cta svg{ width:14px; height:14px; }
+  .fiesta-strip:hover .fs-cta{ gap:12px; }
+  @media (max-width:620px){
+    .fs-sep{ display:none; }
+    .fs-cta{ margin-left:0; }
   }
 
-  /* Bloque de tarjetas en la sección de reservas */
-  .fiestas{ margin:0 0 30px; }
-  .fiestas-head{ text-align:center; margin-bottom:20px; }
-  .fiestas-kicker{ display:inline-flex; align-items:center; gap:8px;
-    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
-    color:var(--fg-gold); }
-  .fiestas-kicker svg{ width:14px; height:14px; }
-  .fiestas-head h3{ font-family:'Bodoni Moda',serif; font-size:clamp(22px,4vw,30px); margin:8px 0 6px; color:var(--ink); }
-  .fiestas-head p{ font-size:14.5px; color:#57627a; max-width:460px; margin:0 auto; }
-  .fiesta-cards{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  /* Sección de tarjetas: tarjetas claras como el resto del sitio */
+  .fiestas{ margin:0 0 56px; }
+  .fiestas-head{ margin-bottom:32px; }
+  .fiesta-cards{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
   @media (max-width:620px){ .fiesta-cards{ grid-template-columns:1fr; } }
-  .fiesta-card{ position:relative; overflow:hidden; border-radius:18px; padding:22px;
-    background:linear-gradient(155deg, #14345C 0%, #0A1930 70%);
-    border:1px solid rgba(230,201,136,.28); color:var(--paper);
-    box-shadow:0 24px 50px -28px rgba(10,25,48,.6); }
-  .fiesta-card::after{ content:""; position:absolute; top:-40%; right:-20%; width:220px; height:220px;
-    background:radial-gradient(circle, rgba(230,201,136,.18), transparent 65%); pointer-events:none; }
-  .fc-top{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
-  .fc-emoji{ font-size:26px; line-height:1; }
-  .fc-top b{ display:block; font-family:'Bodoni Moda',serif; font-size:21px; }
-  .fc-top span{ font-size:12.5px; color:var(--blue-light); }
-  .fc-avail{ display:flex; align-items:baseline; gap:8px; }
-  .fc-num{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:30px; color:var(--fg-gold);
+  .fiesta-card{ display:flex; flex-direction:column; padding:28px;
+    background:var(--paper); border:1px solid var(--line); border-radius:4px; box-shadow:var(--shadow); }
+  .fc-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:22px; }
+  .fc-eyebrow{ font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--blue-accent); }
+  .fc-flag{ display:none; flex:none; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--ink);
+    padding:3px 9px; border:1px solid var(--ink); border-radius:2px; white-space:nowrap; }
+  .fc-avail{ display:flex; align-items:baseline; gap:10px; }
+  .fc-num{ font-family:'Bodoni Moda',serif; font-size:54px; line-height:0.95; color:var(--ink);
     font-variant-numeric:tabular-nums; }
-  .fc-avail small{ font-size:13px; color:var(--paper); opacity:.85; }
-  .fc-bar{ height:6px; border-radius:6px; background:rgba(238,242,247,.14); overflow:hidden; margin:12px 0 18px; }
-  .fc-bar i{ display:block; height:100%; border-radius:6px;
-    background:linear-gradient(90deg, var(--fg-gold), #f3e2b4); transition:width .6s ease; }
-  .fiesta-card.soldout .fc-num{ color:#f0b8b4; }
-  .fiesta-card.soldout .fc-bar i{ background:#8f1f18; }
-  /* Pocos lugares: aviso de urgencia */
-  .fc-flag{ position:absolute; top:14px; right:14px; z-index:1; display:none;
-    font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:.06em;
-    text-transform:uppercase; padding:4px 9px; border-radius:20px;
-    background:rgba(230,201,136,.16); color:var(--fg-gold); border:1px solid rgba(230,201,136,.4); }
+  .fc-unit{ font-size:14px; color:#4b5566; }
+  .fc-bar{ height:4px; border-radius:2px; background:var(--paper-2); overflow:hidden; margin:18px 0 22px; }
+  .fc-bar i{ display:block; height:100%; border-radius:2px; background:var(--blue-accent); transition:width .6s ease; }
+  .fc-btn{ width:100%; justify-content:center; }
+  /* Pocos lugares: el aviso usa el mismo acento del sitio, sin colores nuevos */
   .fiesta-card.few .fc-flag{ display:inline-block; }
-  .fiesta-card.few .fc-num{ color:#F6B26B; }
-  .fiesta-card.few .fc-bar i{ background:linear-gradient(90deg,#F6B26B,#f3cf9a); }
-  .fiesta-card.soldout .fc-flag{ display:inline-block; background:rgba(143,31,24,.22); color:#f0b8b4; border-color:rgba(240,184,180,.5); }
-  .fc-btn{ width:100%; padding:13px; border-radius:40px; border:0; cursor:pointer;
-    background:var(--fg-gold); color:#2a1f08; font-size:14px; font-weight:700; letter-spacing:.02em;
-    transition:transform .2s ease, box-shadow .2s ease; }
-  .fc-btn:hover{ transform:translateY(-1px); box-shadow:0 12px 26px -10px rgba(230,201,136,.7); }
-  .fc-btn:disabled{ background:rgba(238,242,247,.2); color:var(--paper); opacity:.6; cursor:default; transform:none; box-shadow:none; }
+  .fiesta-card.few .fc-bar i{ background:var(--ink); }
+  .fiesta-card.soldout .fc-num{ font-size:34px; color:#8a94a3; }
+  .fiesta-card.soldout .fc-bar i{ background:var(--line); }
 
-  /* Las fechas de Fiestas se destacan en el selector de días */
+  /* Las fechas de Fiestas se destacan en el selector de días, con el acento del sitio */
   .date-picker:has(.chip-date.holiday){ padding-top:16px; } /* espacio para la etiqueta, solo si hay fechas de Fiestas */
-  .chip-date.holiday{ position:relative; border-color:var(--fg-gold); box-shadow:inset 0 0 0 1px var(--fg-gold); }
+  .chip-date.holiday{ position:relative; border-color:var(--blue-accent); box-shadow:inset 0 0 0 1px var(--blue-accent); }
   .chip-date.holiday .chip-fiesta{ position:absolute; top:-9px; left:50%; transform:translateX(-50%);
-    background:var(--fg-gold); color:#2a1f08; font-size:9px; font-weight:700; letter-spacing:.04em;
-    padding:2px 7px; border-radius:20px; white-space:nowrap; text-transform:uppercase;
+    background:var(--blue-accent); color:#fff; font-size:9px; font-weight:600; letter-spacing:0.04em;
+    padding:2px 7px; border-radius:2px; white-space:nowrap; text-transform:uppercase;
     font-family:'JetBrains Mono',monospace; }
-  .chip-date.holiday.active{ background:var(--ink); }
+  .chip-date.holiday.active{ background:var(--ink); border-color:var(--ink); }
+  .chip-date.holiday.active .chip-fiesta{ background:var(--ink); }
 </style>
 </head>
 <body>
@@ -1026,14 +1003,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="barber-pole-cap"></div>
   </div>
   <div class="wrap hero-inner">
-    <div class="xmas-banner fiesta-hide" id="xmasBanner">
-      <span class="xmas-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 4.9L18 4.8l-2.1 4.4 4.9 1-4.9 1 2.1 4.4-4.4-2.1L12 22l-1.6-4.5-4.4 2.1 2.1-4.4-4.9-1 4.9-1L5.9 4.8l4.5 2.1z"/></svg></span>
-      <div class="xmas-text">
-        <b>Turnos de Fiestas</b>
-        <span>Asegurá tu corte para Navidad y Año Nuevo · <em id="xmasCountdown"></em></span>
-      </div>
-      <a href="#turnos" class="xmas-cta">Reservar</a>
-    </div>
+    <a href="#turnos" class="fiesta-strip fiesta-hide" id="xmasBanner">
+      <span class="fs-eyebrow">Fiestas 2026</span>
+      <span class="fs-sep" aria-hidden="true"></span>
+      <span class="fs-text">Reservá tu corte para Navidad y Año Nuevo — <em id="xmasCountdown"></em></span>
+      <span class="fs-cta">Reservar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
     <p class="eyebrow">Barbería de autor — Mar del Plata</p>
     <h1><span class="mask"><span class="ln">El oficio del</span></span><span class="mask"><span class="ln"><em>buen corte.</em></span></span></h1>
     <p class="hero-sub">Cuatro barberos, un solo estándar. Cortes de precisión, afeitado a navaja y un ambiente pensado para que el turno sea lo mejor de tu semana.</p>
@@ -1245,10 +1220,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="fiestas fiesta-hide reveal" id="fiestas">
-      <div class="fiestas-head">
-        <span class="fiestas-kicker"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 4.9L18 4.8l-2.1 4.4 4.9 1-4.9 1 2.1 4.4-4.4-2.1L12 22l-1.6-4.5-4.4 2.1 2.1-4.4-4.9-1 4.9-1L5.9 4.8l4.5 2.1z"/></svg> Fiestas 2026</span>
-        <h3>Reservá para Navidad y Año Nuevo</h3>
-        <p>Son los días que más se llenan. Asegurá tu lugar antes de que se agoten.</p>
+      <div class="section-head fiestas-head">
+        <div>
+          <p class="eyebrow">Fiestas 2026</p>
+          <h2>Reservá para las Fiestas</h2>
+        </div>
+        <p>Navidad y Año Nuevo son los días que más se llenan. Mirá cuántos lugares quedan y asegurá el tuyo.</p>
       </div>
       <div class="fiesta-cards" id="fiestaCards"></div>
     </div>
@@ -2207,8 +2184,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (!banner || !fiestasEl || !cardsWrap) return;
 
     const HOLIDAYS = [
-      { key:'2026-12-24', label:'Navidad',   sub:'Jueves 24 de diciembre', emoji:'🎄' },
-      { key:'2026-12-31', label:'Año Nuevo', sub:'Jueves 31 de diciembre', emoji:'🥂' },
+      { key:'2026-12-24', label:'Navidad',   sub:'Jue 24 de diciembre' },
+      { key:'2026-12-31', label:'Año Nuevo', sub:'Jue 31 de diciembre' },
     ].filter(h => h.key >= localDateKey(new Date()));
     if (!HOLIDAYS.length) return;
 
@@ -2231,12 +2208,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // Dibuja las tarjetas (con lugares provisorios hasta que lleguen los reales)
     cardsWrap.innerHTML = HOLIDAYS.map(h => (
       '<article class="fiesta-card" data-key="' + h.key + '">' +
-        '<span class="fc-flag" data-flag>¡Últimos lugares!</span>' +
-        '<div class="fc-top"><span class="fc-emoji">' + h.emoji + '</span>' +
-          '<div><b>' + h.label + '</b><span>' + h.sub + '</span></div></div>' +
-        '<div class="fc-avail"><span class="fc-num" data-num>…</span><small data-lbl>verificando disponibilidad</small></div>' +
+        '<div class="fc-head">' +
+          '<span class="fc-eyebrow">' + h.label + ' · ' + h.sub + '</span>' +
+          '<span class="fc-flag" data-flag>Últimos lugares</span>' +
+        '</div>' +
+        '<div class="fc-avail"><span class="fc-num" data-num>…</span><span class="fc-unit" data-lbl>verificando disponibilidad</span></div>' +
         '<div class="fc-bar"><i data-bar style="width:0%"></i></div>' +
-        '<button class="fc-btn" type="button">Reservar mi turno</button>' +
+        '<button class="btn dark fc-btn" type="button">Reservar mi turno</button>' +
       '</article>'
     )).join('');
 
@@ -2275,22 +2253,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if (!card) continue;
         const r = await freeSlotsFor(h.key);
         if (!r) continue; // no se pudo leer: se deja lo anterior
-        const numEl = card.querySelector('[data-num]'), lblEl = card.querySelector('[data-lbl]'), barEl = card.querySelector('[data-bar]'), btn = card.querySelector('.fc-btn'), flagEl = card.querySelector('[data-flag]');
-        // La barra muestra qué tan lleno está el día (ocupación): crece y se pone
-        // urgente a medida que se reserva.
+        const numEl = card.querySelector('[data-num]'), lblEl = card.querySelector('[data-lbl]'), barEl = card.querySelector('[data-bar]'), btn = card.querySelector('.fc-btn');
+        // La barra muestra qué tan lleno está el día (ocupación): crece a medida que se reserva.
         const occ = r.total ? Math.round((r.total - r.free) / r.total * 100) : 0;
         card.classList.remove('few', 'soldout');
         if (r.free <= 0){
           card.classList.add('soldout');
-          numEl.textContent = 'Completo'; numEl.style.fontSize = '22px';
+          numEl.textContent = 'Completo';
           lblEl.textContent = 'por este día'; barEl.style.width = '100%';
-          if (flagEl) flagEl.textContent = 'Sin lugares';
           btn.disabled = true; btn.textContent = 'Sin lugares';
         } else {
-          numEl.textContent = r.free; numEl.style.fontSize = '';
+          numEl.textContent = r.free;
           lblEl.textContent = r.free === 1 ? 'lugar disponible' : 'lugares disponibles';
           barEl.style.width = Math.max(occ, 4) + '%';
-          if (r.free <= 6){ card.classList.add('few'); if (flagEl) flagEl.textContent = '¡Últimos lugares!'; }
+          if (r.free <= 6) card.classList.add('few');
           btn.disabled = false; btn.textContent = 'Reservar mi turno';
         }
       }
