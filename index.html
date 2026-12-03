@@ -916,6 +916,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .fc-btn:disabled{ background:rgba(238,242,247,.2); color:var(--paper); opacity:.6; cursor:default; transform:none; box-shadow:none; }
 
   /* Las fechas de Fiestas se destacan en el selector de días */
+  .date-picker:has(.chip-date.holiday){ padding-top:16px; } /* espacio para la etiqueta, solo si hay fechas de Fiestas */
   .chip-date.holiday{ position:relative; border-color:var(--fg-gold); box-shadow:inset 0 0 0 1px var(--fg-gold); }
   .chip-date.holiday .chip-fiesta{ position:absolute; top:-9px; left:50%; transform:translateX(-50%);
     background:var(--fg-gold); color:#2a1f08; font-size:9px; font-weight:700; letter-spacing:.04em;
@@ -2295,12 +2296,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
     }
 
-    // Espera a que Supabase esté listo, trae los lugares reales y se refresca solo
+    // Espera a que Supabase esté listo, se asegura de tener los horarios y días
+    // bloqueados REALES del panel antes de contar, trae los lugares y se refresca solo.
     let tries = 0;
-    const t = setInterval(() => {
+    const t = setInterval(async () => {
       tries++;
-      if (supabase){ clearInterval(t); fillFiestas(); setInterval(fillFiestas, 60000); }
-      else if (tries > 40){ clearInterval(t); }
+      if (supabase){
+        clearInterval(t);
+        await loadOwnerSettings().catch(() => {}); // horarios + bloqueos frescos → números correctos desde el primer dibujo
+        fillFiestas();
+        setInterval(fillFiestas, 60000);
+      } else if (tries > 40){ clearInterval(t); }
     }, 500);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && supabase) fillFiestas(); });
   })();
