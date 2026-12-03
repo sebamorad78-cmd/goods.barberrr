@@ -309,6 +309,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .hol-intro .hol-skip{ position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
     font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
     color:rgba(238,242,247,.42); opacity:0; animation:holRise .5s ease 2.2s forwards; }
+  /* --- Escena del cielo: luna + Papá Noel volando --- */
+  .hol-sky{ position:absolute; inset:0; width:100%; height:100%; z-index:1; opacity:0; animation:holFade 1s ease .15s both; }
+  @keyframes holFade{ from{ opacity:0 } to{ opacity:1 } }
+  .hol-fly{ animation:holFlyAcross 9s ease-in-out infinite; }
+  @keyframes holFlyAcross{ 0%{ transform:translate(-26%,5%) } 50%{ transform:translate(2%,-4%) } 100%{ transform:translate(30%,6%) } }
+  .hol-bob{ animation:holBob 2.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes holBob{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-5px) } }
+  .hol-nose{ animation:holNoseP 1.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes holNoseP{ 0%,100%{ opacity:.75 } 50%{ opacity:1 } }
+  .hol-moonHalo{ animation:holHalo 5s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes holHalo{ 0%,100%{ opacity:.85 } 50%{ opacity:1 } }
+  .hol-intro .hol-fx-snow{ z-index:2; }
+  /* texto abajo, para no tapar al Papá Noel */
+  .hol-stage-low{ position:absolute; left:0; right:0; bottom:8%; top:auto; padding:0 24px; }
+  .hol-title-row{ margin-top:0; font-size:clamp(40px,8.4vw,88px); }
+
+  /* --- Gorrito de Papá Noel en botones y en el logo de la intro (desde la semana del 15) --- */
+  .has-santa-hat{ position:relative; overflow:visible; }
+  .santa-hat{ position:absolute; top:-12px; left:-10px; width:30px; height:23px; z-index:4; pointer-events:none;
+    transform:rotate(-18deg); transform-origin:bottom right; filter:drop-shadow(0 2px 5px rgba(0,0,0,.3)); }
+  .cine-crest{ position:relative; display:inline-block; }
+  .cine-crest .santa-hat{ width:48px; height:36px; top:-20px; left:-12px; }
 
   /* ---- Cartel dentro de la sección Fiestas ---- */
   .hol-band{ position:relative; overflow:hidden; border-radius:6px; margin-bottom:20px;
@@ -1087,45 +1109,80 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- Bienvenida cinematográfica de Fiestas — oculta hasta que la dispara el JS en temporada -->
 <div class="hol-intro" id="holidayIntro" role="presentation" aria-hidden="true">
-  <div class="hol-fx hol-fx-boke" data-boke></div>
+  <!-- Escena: cielo estrellado, luna y Papá Noel volando en trineo -->
+  <svg class="hol-sky" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="holMoon" cx="50%" cy="48%" r="52%">
+        <stop offset="0%" stop-color="#FBF3DC"/><stop offset="62%" stop-color="#F2E2B4"/>
+        <stop offset="86%" stop-color="#E7CE90"/><stop offset="100%" stop-color="#DCBE78"/>
+      </radialGradient>
+      <radialGradient id="holMoonGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#F7E9C2" stop-opacity=".55"/>
+        <stop offset="40%" stop-color="#EAD08A" stop-opacity=".22"/>
+        <stop offset="100%" stop-color="#EAD08A" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="holNoseG" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFE3D0"/><stop offset="35%" stop-color="#FF5B4A"/>
+        <stop offset="100%" stop-color="#FF5B4A" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="holRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E4B6"/><stop offset="1" stop-color="#C79A4E"/></linearGradient>
+      <linearGradient id="holTrailG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6E4B6" stop-opacity="0"/><stop offset="100%" stop-color="#F6E4B6" stop-opacity=".5"/></linearGradient>
+      <filter id="holSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <filter id="holNoseBlur" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+      <g id="holDeer">
+        <path d="M30 57 C20 71 12 85 5 99" stroke="#0c1222" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+        <path d="M39 59 C31 73 25 87 19 101" stroke="#0c1222" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+        <path d="M72 57 C84 69 94 83 103 95" stroke="#0c1222" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+        <path d="M78 58 C87 71 93 85 98 99" stroke="#0c1222" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+        <path d="M22 50 C20 41 32 36 50 38 C68 40 78 45 82 53 C84 60 74 66 58 67 C42 68 28 66 23 60 C21 57 22 53 22 50 Z" fill="#0c1222"/>
+        <path d="M22 48 C15 43 13 50 18 55 Z" fill="#0c1222"/>
+        <path d="M74 53 C82 44 88 33 91 24 C93 19 100 20 99 27 C98 36 93 47 85 56 Z" fill="#0c1222"/>
+        <path d="M91 24 C98 19 108 20 110 27 C110 31 104 33 99 31 Z" fill="#0c1222"/>
+        <path d="M85 27 C83 20 88 18 91 23 Z" fill="#0c1222"/>
+        <path d="M93 22 C92 12 96 4 89 -4 M97 21 C101 10 108 6 113 -3 M92 11 L82 6 M95 15 L86 11 M98 12 L108 6 M100 16 L109 12" stroke="#0c1222" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 47 C24 40 34 36 50 38 C66 39 76 44 81 51" stroke="url(#holRim)" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>
+        <path d="M74 51 C81 43 87 33 90 25" stroke="url(#holRim)" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".65"/>
+      </g>
+    </defs>
+    <g class="hol-stars" data-stars fill="#fff"></g>
+    <circle class="hol-moonHalo" cx="896" cy="232" r="230" fill="url(#holMoonGlow)"/>
+    <circle cx="896" cy="232" r="130" fill="url(#holMoon)"/>
+    <circle cx="854" cy="196" r="19" fill="#E4CC88" opacity=".42"/>
+    <circle cx="920" cy="218" r="12" fill="#E4CC88" opacity=".38"/>
+    <circle cx="888" cy="272" r="15" fill="#E4CC88" opacity=".33"/>
+    <g class="hol-fly"><g class="hol-bob">
+      <path d="M70 250 C200 250 360 250 470 250" stroke="url(#holTrailG)" stroke-width="10" fill="none" stroke-linecap="round" opacity=".5" filter="url(#holSoft)"/>
+      <g transform="translate(150,194)">
+        <path d="M4 100 C-5 100 -7 90 4 89 L98 89 C112 89 112 102 99 103 C108 95 101 91 93 91 L8 91" fill="none" stroke="#0c1222" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M16 91 C3 66 3 34 31 28 C52 24 63 29 67 35 C50 35 40 50 40 72 L42 91 Z" fill="#0c1222"/>
+        <path d="M40 89 C40 61 48 51 63 51 L88 51 C98 51 96 66 94 77 L92 89 Z" fill="#0c1222"/>
+        <path d="M12 85 C1 65 14 50 29 54 C42 57 39 81 33 87 Z" fill="#0c1222"/>
+        <path d="M61 51 C59 37 69 29 77 32 C85 35 85 48 83 55 Z" fill="#0c1222"/>
+        <path d="M82 40 C92 36 103 34 115 35" stroke="#0c1222" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+        <circle cx="77" cy="29" r="7" fill="#0c1222"/>
+        <path d="M70 27 C72 13 88 11 90 24 C83 21 76 22 72 29 Z" fill="#0c1222"/>
+        <circle cx="90" cy="23" r="3.2" fill="#0c1222"/>
+        <path d="M16 89 C4 66 5 35 31 28" stroke="url(#holRim)" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".65"/>
+        <path d="M40 88 C40 61 48 51 63 51 L88 51" stroke="url(#holRim)" stroke-width="1.3" fill="none" opacity=".5"/>
+      </g>
+      <path d="M266 230 C300 226 326 224 356 226 C388 228 414 222 446 222 C480 222 506 216 540 216 C572 216 600 212 628 212" stroke="#0c1222" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g transform="translate(300,198) scale(0.96)"><use href="#holDeer"/></g>
+      <g transform="translate(394,192) scale(0.99)"><use href="#holDeer"/></g>
+      <g transform="translate(490,186) scale(1.0)"><use href="#holDeer"/></g>
+      <g transform="translate(588,182) scale(1.03)">
+        <use href="#holDeer"/>
+        <circle class="hol-nose" cx="112" cy="30" r="13" fill="url(#holNoseG)" filter="url(#holNoseBlur)"/>
+        <circle class="hol-nose" cx="110" cy="29" r="3.4" fill="#FF5B4A"/>
+      </g>
+    </g></g>
+  </svg>
   <div class="hol-fx hol-fx-snow" data-snow></div>
-  <div class="hol-sweep"></div>
-  <div class="hol-stage">
-    <div class="hol-crest">
-      <svg class="hol-logo" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="9" y="3" width="42" height="23" rx="7" fill="#EEF2F7"/>
-        <rect x="15" y="21" width="4" height="6" fill="#0A1930"/><rect x="23" y="21" width="4" height="6" fill="#0A1930"/>
-        <rect x="31" y="21" width="4" height="6" fill="#0A1930"/><rect x="39" y="21" width="4" height="6" fill="#0A1930"/>
-        <circle cx="30" cy="40" r="13" fill="#EEF2F7"/>
-        <text x="30" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#0A1930">8</text>
-        <rect x="13" y="52" width="34" height="26" rx="9" fill="#EEF2F7"/>
-        <rect x="18" y="62" width="24" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
-        <rect x="18" y="68" width="16" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
-      </svg>
-      <svg class="hol-hat" viewBox="0 0 86 62" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="holHatR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8564F"/><stop offset="1" stop-color="#B9322E"/></linearGradient></defs>
-        <path d="M14 44 C16 28 30 12 56 8 C70 6 80 12 74 22 C66 36 44 44 20 46 C16 46 13 46 14 44 Z" fill="url(#holHatR)"/>
-        <path d="M13 43 C30 40 30 52 14 54 C8 54 7 44 13 43 Z" fill="#F6F8FB"/>
-        <ellipse cx="74" cy="12" rx="8" ry="8" fill="#F6F8FB"/>
-      </svg>
-    </div>
+  <div class="hol-stage hol-stage-low">
     <div class="hol-eyebrow">goods · Barber Studio</div>
-    <h2 class="hol-title">¡Felices<br>Fiestas!</h2>
+    <h2 class="hol-title hol-title-row">¡Felices Fiestas!</h2>
     <div class="hol-sub">Gracias por elegirnos. <b>Nos vemos en la silla.</b></div>
     <div class="hol-rule"></div>
   </div>
-  <svg class="hol-wave" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <g class="wv">
-      <rect x="27" y="22" width="7.2" height="34" rx="3.6" fill="#F6F8FB"/>
-      <rect x="35" y="17" width="7.4" height="39" rx="3.7" fill="#F6F8FB"/>
-      <rect x="43.2" y="19" width="7.4" height="37" rx="3.7" fill="#F6F8FB"/>
-      <rect x="51.4" y="24" width="7" height="32" rx="3.5" fill="#F6F8FB"/>
-      <rect x="25" y="44" width="36" height="26" rx="13" fill="#F6F8FB"/>
-      <path d="M26 52 C19 50 15 55 18 60 C20 63 25 64 29 63 Z" fill="#F6F8FB"/>
-      <rect x="25" y="64" width="36" height="10" rx="5" fill="#fff"/>
-      <path d="M26 72 L60 72 L57 90 C57 93 54 94 51 94 L35 94 C32 94 29 93 29 90 Z" fill="#C0352F"/>
-    </g>
-  </svg>
   <div class="hol-skip">Toque para continuar</div>
 </div>
 
@@ -1677,9 +1734,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
   }
 
-  // Reproduce la bienvenida de Fiestas a pantalla completa
-  function runHolidayIntro(hol, reduce){
-    buildHolidayFx(hol, { boke:17, snow:34, bokeMax:92, fallH:(window.innerHeight || 800) + 'px' });
+  // Gorrito de Papá Noel: se activa solo desde la semana del 15 de diciembre.
+  // (Para previsualizar antes, se puede abrir el sitio con ?hats=1)
+  function hatsActive(){
+    try { if (/[?&]hats=1/.test(location.search)) return true; } catch(e){}
+    return localDateKey(new Date()) >= '2026-12-15';
+  }
+  const SANTA_HAT =
+    '<svg class="santa-hat" viewBox="0 0 86 62" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+      '<path d="M14 44 C16 28 30 12 56 8 C70 6 80 12 74 22 C66 36 44 44 20 46 C16 46 13 46 14 44 Z" fill="#D94A44"/>' +
+      '<path d="M13 43 C30 40 30 52 14 54 C8 54 7 44 13 43 Z" fill="#F6F8FB"/>' +
+      '<ellipse cx="74" cy="12" rx="8" ry="8" fill="#F6F8FB"/>' +
+    '</svg>';
+  function decorateSantaHats(){
+    if (!hatsActive()) return;
+    // un gorrito en cada botón de la sección de turnos
+    const sec = document.getElementById('turnos');
+    if (sec){
+      sec.querySelectorAll('.btn').forEach(b => {
+        if (!b.querySelector('.santa-hat')){ b.classList.add('has-santa-hat'); b.insertAdjacentHTML('afterbegin', SANTA_HAT); }
+      });
+    }
+    // un gorrito en el logo de la intro clásica
+    const icon = document.querySelector('#cineIntro .cine-icon');
+    if (icon){
+      let crest = icon.closest('.cine-crest');
+      if (!crest){ crest = document.createElement('span'); crest.className = 'cine-crest'; icon.parentNode.insertBefore(crest, icon); crest.appendChild(icon); }
+      if (!crest.querySelector('.santa-hat')) crest.insertAdjacentHTML('beforeend', SANTA_HAT);
+    }
+  }
+
+  // Reproduce la cinematografía de Fiestas (Papá Noel volando) a pantalla completa.
+  // Se dispara al elegir un día de Fiestas. onDone() se llama cuando empieza a cerrarse.
+  let holBusy = false;
+  function runHolidayIntro(onDone){
+    const hol = document.getElementById('holidayIntro');
+    if (!hol || holBusy) { if (onDone) onDone(); return; }
+    holBusy = true;
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    buildHolidayFx(hol, { snow:24, fallH:(window.innerHeight || 800) + 'px' }); // nieve (sin bokeh: esta escena usa estrellas + luna)
+    const starHost = hol.querySelector('[data-stars]');
+    if (starHost){
+      let s = '';
+      for (let i = 0; i < 70; i++){
+        s += '<circle cx="' + (Math.random()*1280).toFixed(0) + '" cy="' + (Math.random()*470).toFixed(0) + '" r="' +
+          (Math.random()*1.4 + 0.3).toFixed(1) + '" opacity="' + (0.3 + Math.random()*0.6).toFixed(2) + '"/>';
+      }
+      starHost.innerHTML = s;
+    }
     hol.classList.add('hol-play');
     hol.setAttribute('aria-hidden', 'false');
     document.documentElement.style.overflow = 'hidden';
@@ -1689,30 +1791,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       dismissed = true;
       hol.classList.add('hol-out');
       document.documentElement.style.overflow = '';
-      setTimeout(() => { hol.classList.remove('hol-play', 'hol-out'); hol.setAttribute('aria-hidden','true'); }, 760);
+      if (onDone) onDone();
+      setTimeout(() => { hol.classList.remove('hol-play', 'hol-out'); hol.setAttribute('aria-hidden','true'); holBusy = false; }, 760);
     }
-    hol.addEventListener('click', dismiss);
-    setTimeout(dismiss, reduce ? 3400 : 5200); // se disuelve sola tras el saludo
+    hol.addEventListener('click', dismiss, { once:true });
+    setTimeout(dismiss, reduce ? 3600 : 5600); // se disuelve sola tras el saludo
   }
 
-  /* ---------- Intro cinematográfica ---------- */
+  /* ---------- Intro cinematográfica clásica de goods (al entrar) ---------- */
   (function cinematicIntro(){
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // En temporada de Fiestas mostramos la bienvenida festiva una vez por sesión del navegador
-    const hol = document.getElementById('holidayIntro');
-    const inSeason = hol && localDateKey(new Date()) <= '2026-12-31';
-    let seen = false; try { seen = sessionStorage.getItem('hol_seen') === '1'; } catch(e){}
-    if (inSeason && !seen){
-      try { sessionStorage.setItem('hol_seen', '1'); } catch(e){}
-      const ci = document.getElementById('cineIntro'); // ocultamos la intro clásica para que no quede atrás
-      if (ci) ci.style.display = 'none';
-      runHolidayIntro(hol, reduce);
-      return;
-    }
-    // Intro clásica de goods
     const intro = document.getElementById('cineIntro');
     if (!intro) return;
-    if (reduce){
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced){
       intro.style.display = 'none';
       return;
     }
@@ -1728,6 +1819,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     intro.addEventListener('click', dismiss);
     setTimeout(dismiss, 2400); // se disuelve sola apenas termina la animación
   })();
+
+  decorateSantaHats(); // gorritos (logo de la intro + botones de turnos) desde la semana del 15
 
   /* ---------- Cinematografía de agradecimiento al confirmar un turno ---------- */
   function playThankYouCinematic(){
@@ -2504,61 +2597,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     // Escena nocturna de Navidad: cielo (nieve + estrellas) y Papá Noel con Rudolph
     // volando en trineo alrededor del borde. El tamaño se ajusta por JS (ver initOrbit).
+    // Navidad: cielo nocturno con estrellas y nieve (el Papá Noel volando ahora
+    // vive en la cinematografía a pantalla completa al elegir el día).
     const XMAS_SCENE =
-      '<div class="xmas-sky" aria-hidden="true"></div>' +
-      '<svg class="xmas-orbit" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
-        '<defs>' +
-          '<radialGradient id="xmasTrail" cx="100%" cy="50%" r="100%">' +
-            '<stop offset="0%" stop-color="#FBE8BE" stop-opacity=".95"/>' +
-            '<stop offset="40%" stop-color="#E6C988" stop-opacity=".4"/>' +
-            '<stop offset="100%" stop-color="#E6C988" stop-opacity="0"/>' +
-          '</radialGradient>' +
-          '<linearGradient id="xmasGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EBD08F"/><stop offset="100%" stop-color="#C9A24E"/></linearGradient>' +
-          '<linearGradient id="xmasSuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8564F"/><stop offset="100%" stop-color="#B9322E"/></linearGradient>' +
-          '<filter id="xmasGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-          '<filter id="xmasRud" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-        '</defs>' +
-        '<path class="xmas-track"/>' +
-        '<g class="xmas-wrap">' +
-          '<g class="xmas-flip">' +
-            '<ellipse cx="14" cy="39" rx="40" ry="6" fill="url(#xmasTrail)" transform="scale(0.54) translate(-63,-32)"/>' +
-            '<g transform="scale(0.54) translate(-63,-32)" filter="url(#xmasGlow)">' +
-              '<path d="M20 38 C17 44 13 48 10 51 M26 39 C25 45 23 49 21 52 M38 38 C40 44 42 48 45 50 M43 37 C46 42 49 46 52 48" stroke="#8a5a36" stroke-width="2.3" fill="none" stroke-linecap="round"/>' +
-              '<path d="M18 34 C20 29 26 28 33 29 C40 30 44 31 46 34 C47 36 45 39 41 39 C32 40 22 40 19 38 C17 37 17 35 18 34 Z" fill="#9A6A43"/>' +
-              '<path d="M44 34 C47 29 49 25 51 22 C52 20 54 20 54 22 C54 25 52 30 49 35 Z" fill="#9A6A43"/>' +
-              '<path d="M52 22 C54 20 57 19 58 21 C58 22 56 23 54 23 Z" fill="#9A6A43"/>' +
-              '<path d="M52 22 C51 18 52 15 50 13 M54 22 C55 17 57 15 58 12" stroke="#6B4226" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
-              '<circle cx="24" cy="33" r="1.1" fill="#49E06A" class="xmas-gleam"/>' +
-              '<circle cx="31" cy="33.5" r="1.1" fill="#49E06A" class="xmas-gleam" style="animation-delay:.5s"/>' +
-              '<circle cx="38" cy="34" r="1.1" fill="#49E06A" class="xmas-gleam" style="animation-delay:1s"/>' +
-              '<circle cx="57.5" cy="21.5" r="2.1" fill="#FF5347" filter="url(#xmasRud)"/>' +
-              '<path d="M70 46 C67 39 72 35 77 37 C81 39 81 45 80 46 Z" fill="#2E8B57"/>' +
-              '<path d="M72 40 L79 40" stroke="#56c98a" stroke-width="1"/>' +
-              '<path d="M40 35 C55 41 66 41 74 39" stroke="#E6C988" stroke-width="1" fill="none" stroke-dasharray="2 2"/>' +
-              '<path d="M74 50 L112 50 C116 50 118 47 115 45 M74 50 C70 50 69 46 73 46 L74 46" stroke="url(#xmasGold)" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
-              '<path d="M76 46 C76 42 78 40 83 40 L106 40 C110 40 110 44 109 46 Z" fill="url(#xmasSuit)"/>' +
-              '<path d="M77 44 L108 44" stroke="#F4E4C4" stroke-width="1.4"/>' +
-              '<circle cx="82" cy="42.5" r="1" fill="#FFE07A" class="xmas-gleam"/>' +
-              '<circle cx="90" cy="42.5" r="1" fill="#8ad0ff" class="xmas-gleam" style="animation-delay:.7s"/>' +
-              '<circle cx="98" cy="42.5" r="1" fill="#ff9a94" class="xmas-gleam" style="animation-delay:1.3s"/>' +
-              '<path d="M92 40 C92 33 96 30 100 31 C104 32 104 38 103 40 Z" fill="url(#xmasSuit)"/>' +
-              '<path d="M92.5 39 L103 39" stroke="#fff" stroke-width="1.5"/>' +
-              '<path d="M100 33 C103 30 105 28 106 26" stroke="#D64541" stroke-width="2.7" fill="none" stroke-linecap="round"/>' +
-              '<circle cx="99" cy="27.5" r="3.3" fill="#F2C6A0"/>' +
-              '<path d="M96 28.4 C97 31.4 101.2 31.4 102 28.4 Z" fill="#fff"/>' +
-              '<path d="M95.2 26.2 C96 21.8 101 20.8 102 24.7 Z" fill="url(#xmasSuit)"/>' +
-              '<path d="M95.2 26.2 L102 24.7" stroke="#fff" stroke-width="1.2"/>' +
-              '<circle cx="102.7" cy="23" r="1.6" fill="#fff"/>' +
-            '</g>' +
-            '<animateTransform attributeName="transform" type="scale" ' +
-              'values="1 1; 1 1; 0 1; -1 1; -1 1; 0 1; 1 1" ' +
-              'keyTimes="0; 0.44; 0.5; 0.56; 0.87; 0.935; 1" dur="11s" repeatCount="indefinite" calcMode="linear"/>' +
-          '</g>' +
-          '<animateMotion dur="11s" repeatCount="indefinite" rotate="0" calcMode="linear">' +
-            '<mpath href="#xmasTrack"/>' +
-          '</animateMotion>' +
-        '</g>' +
-      '</svg>';
+      '<div class="xmas-sky" aria-hidden="true"></div>';
 
     // Escena de Año Nuevo: mismo cielo estrellado + fuegos artificiales (se arman por JS en initFireworks)
     const NYE_SCENE =
@@ -2618,52 +2660,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       '</article>';
     }).join('');
 
-    // Ajusta el recorrido del trineo al tamaño real de la tarjeta (y se adapta al redimensionar)
-    (function initOrbit(){
+    // Navidad: solo el cielo (estrellas + nieve). El Papá Noel volando vive ahora
+    // en la cinematografía a pantalla completa que se abre al elegir el día.
+    (function initXmasSky(){
       const card = cardsWrap.querySelector('.fiesta-card[data-key="2026-12-24"]');
       if (!card) return;
-      const svg = card.querySelector('.xmas-orbit');
-      const track = card.querySelector('.xmas-track');
-      const mpath = card.querySelector('mpath');
-      const wrap = card.querySelector('.xmas-wrap');
-      const flip = card.querySelector('.xmas-flip');
-      if (!svg || !track) return;
-      // id único para que el <mpath> lo encuentre
-      track.id = 'xmasTrack';
-      if (mpath){ mpath.setAttribute('href', '#xmasTrack'); try { mpath.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#xmasTrack'); } catch(e){} }
-
-      // ¿Se puede animar? Solo si el navegador soporta la animación (SMIL) y el
-      // sistema NO pidió "reducir movimiento". Si no, el trineo NO se oculta: queda
-      // quieto y visible. Así se ve en todas las computadoras y en todo tipo de celular.
-      let smil = false;
-      try { smil = typeof document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion').beginElement === 'function'; } catch(e){ smil = false; }
-      const animate = smil && !reduce;
-      if (!animate){
-        // sin movimiento: sacamos las animaciones y dejamos el trineo quieto, mirando hacia adentro
-        card.querySelectorAll('animateMotion, animateTransform').forEach(el => el.remove());
-        if (flip) flip.setAttribute('transform', 'scale(-1,1)');
-      }
-
-      // Cielo: estrellas que titilan y nieve que cae (si hay "reducir movimiento", quedan quietas y visibles)
       fillSky(card.querySelector('.xmas-sky'), true);
-
-      function size(){
-        const W = card.clientWidth, H = card.clientHeight;
-        if (!W || !H) return;
-        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-        const pad = 14, r = 10;
-        track.setAttribute('d',
-          'M ' + (pad+r) + ' ' + pad +
-          ' H ' + (W-pad-r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (W-pad) + ' ' + (pad+r) +
-          ' V ' + (H-pad-r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (W-pad-r) + ' ' + (H-pad) +
-          ' H ' + (pad+r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + pad + ' ' + (H-pad-r) +
-          ' V ' + (pad+r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (pad+r) + ' ' + pad + ' Z');
-        // Si no se anima, estacionamos el trineo arriba a la derecha (visible, quieto)
-        if (!animate && wrap){ wrap.setAttribute('transform', 'translate(' + (W - 54) + ',' + (pad + 20) + ')'); }
-      }
-      size();
-      if (window.ResizeObserver){ try { new ResizeObserver(size).observe(card); } catch(e){} }
-      else window.addEventListener('resize', size);
     })();
 
     // Año Nuevo: cielo estrellado + fuegos artificiales que estallan y se desvanecen
@@ -2720,12 +2722,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     cardsWrap.querySelectorAll('.fiesta-card').forEach(card => {
       const key = card.dataset.key;
       card.querySelector('.fc-btn').addEventListener('click', () => {
-        const sec = document.getElementById('turnos');
-        if (sec) sec.scrollIntoView({ behavior:'smooth' });
-        const chip = datePicker.querySelector('.chip-date[data-key="' + key + '"]');
-        if (chip){ chip.click(); setTimeout(() => chip.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' }), 350); }
+        const btn = card.querySelector('.fc-btn');
+        if (btn && btn.disabled) return;
+        // Al elegir un día de Fiestas: reproducimos la cinematografía (Papá Noel volando)
+        // y, al cerrarse, bajamos a la reserva con ese día ya seleccionado.
+        const goToBooking = () => {
+          const sec = document.getElementById('turnos');
+          if (sec) sec.scrollIntoView({ behavior:'smooth' });
+          const chip = datePicker.querySelector('.chip-date[data-key="' + key + '"]');
+          if (chip){ chip.click(); setTimeout(() => chip.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' }), 350); }
+        };
+        runHolidayIntro(goToBooking);
       });
     });
+    decorateSantaHats(); // gorritos en los botones de Fiestas (si está activo)
 
     // Cuenta los lugares REALES libres de un día, sumando todos los barberos
     async function freeSlotsFor(dateKey){
@@ -2768,6 +2778,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           btn.disabled = false; btn.textContent = 'Reservar mi turno';
         }
       }
+      decorateSantaHats(); // al reescribir el texto del botón se borra el gorrito: lo reponemos
     }
 
     // Espera a que Supabase esté listo, se asegura de tener los horarios y días
