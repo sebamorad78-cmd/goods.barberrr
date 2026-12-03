@@ -900,6 +900,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background:linear-gradient(90deg, var(--fg-gold), #f3e2b4); transition:width .6s ease; }
   .fiesta-card.soldout .fc-num{ color:#f0b8b4; }
   .fiesta-card.soldout .fc-bar i{ background:#8f1f18; }
+  /* Pocos lugares: aviso de urgencia */
+  .fc-flag{ position:absolute; top:14px; right:14px; z-index:1; display:none;
+    font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:.06em;
+    text-transform:uppercase; padding:4px 9px; border-radius:20px;
+    background:rgba(230,201,136,.16); color:var(--fg-gold); border:1px solid rgba(230,201,136,.4); }
+  .fiesta-card.few .fc-flag{ display:inline-block; }
+  .fiesta-card.few .fc-num{ color:#F6B26B; }
+  .fiesta-card.few .fc-bar i{ background:linear-gradient(90deg,#F6B26B,#f3cf9a); }
+  .fiesta-card.soldout .fc-flag{ display:inline-block; background:rgba(143,31,24,.22); color:#f0b8b4; border-color:rgba(240,184,180,.5); }
   .fc-btn{ width:100%; padding:13px; border-radius:40px; border:0; cursor:pointer;
     background:var(--fg-gold); color:#2a1f08; font-size:14px; font-weight:700; letter-spacing:.02em;
     transition:transform .2s ease, box-shadow .2s ease; }
@@ -2221,9 +2230,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // Dibuja las tarjetas (con lugares provisorios hasta que lleguen los reales)
     cardsWrap.innerHTML = HOLIDAYS.map(h => (
       '<article class="fiesta-card" data-key="' + h.key + '">' +
+        '<span class="fc-flag" data-flag>¡Últimos lugares!</span>' +
         '<div class="fc-top"><span class="fc-emoji">' + h.emoji + '</span>' +
           '<div><b>' + h.label + '</b><span>' + h.sub + '</span></div></div>' +
-        '<div class="fc-avail"><span class="fc-num" data-num>·</span><small data-lbl>lugares disponibles</small></div>' +
+        '<div class="fc-avail"><span class="fc-num" data-num>…</span><small data-lbl>verificando disponibilidad</small></div>' +
         '<div class="fc-bar"><i data-bar style="width:0%"></i></div>' +
         '<button class="fc-btn" type="button">Reservar mi turno</button>' +
       '</article>'
@@ -2264,18 +2274,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if (!card) continue;
         const r = await freeSlotsFor(h.key);
         if (!r) continue; // no se pudo leer: se deja lo anterior
-        const numEl = card.querySelector('[data-num]'), lblEl = card.querySelector('[data-lbl]'), barEl = card.querySelector('[data-bar]'), btn = card.querySelector('.fc-btn');
-        const pct = r.total ? Math.round(r.free / r.total * 100) : 0;
+        const numEl = card.querySelector('[data-num]'), lblEl = card.querySelector('[data-lbl]'), barEl = card.querySelector('[data-bar]'), btn = card.querySelector('.fc-btn'), flagEl = card.querySelector('[data-flag]');
+        // La barra muestra qué tan lleno está el día (ocupación): crece y se pone
+        // urgente a medida que se reserva.
+        const occ = r.total ? Math.round((r.total - r.free) / r.total * 100) : 0;
+        card.classList.remove('few', 'soldout');
         if (r.free <= 0){
           card.classList.add('soldout');
-          numEl.textContent = 'Agotado'; numEl.style.fontSize = '20px';
+          numEl.textContent = 'Completo'; numEl.style.fontSize = '22px';
           lblEl.textContent = 'por este día'; barEl.style.width = '100%';
+          if (flagEl) flagEl.textContent = 'Sin lugares';
           btn.disabled = true; btn.textContent = 'Sin lugares';
         } else {
-          card.classList.remove('soldout');
           numEl.textContent = r.free; numEl.style.fontSize = '';
           lblEl.textContent = r.free === 1 ? 'lugar disponible' : 'lugares disponibles';
-          barEl.style.width = pct + '%';
+          barEl.style.width = Math.max(occ, 4) + '%';
+          if (r.free <= 6){ card.classList.add('few'); if (flagEl) flagEl.textContent = '¡Últimos lugares!'; }
           btn.disabled = false; btn.textContent = 'Reservar mi turno';
         }
       }
