@@ -1773,6 +1773,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // El saludo cinematográfico se muestra una sola vez por visita; después va directo a elegir horario.
     try { if (sessionStorage.getItem('hol_greet_seen') === '1') { if (onDone) onDone(); return; } sessionStorage.setItem('hol_greet_seen', '1'); } catch(e){}
     holBusy = true;
+    // Encuadre responsivo: en celular (angosto+alto) la cámara se acerca a la luna
+    // y al cruce de los renos; en pantallas anchas se usa la escena panorámica completa.
+    const sky = hol.querySelector('.hol-sky');
+    if (sky){
+      const narrow = window.innerWidth < 760;
+      sky.setAttribute('viewBox', narrow ? '452 18 760 702' : '0 0 1280 720');
+      sky.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    }
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     buildHolidayFx(hol, { snow:24, fallH:(window.innerHeight || 800) + 'px' }); // nieve (sin bokeh: esta escena usa estrellas + luna)
     const starHost = hol.querySelector('[data-stars]');
