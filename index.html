@@ -1029,11 +1029,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .nye-fx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:4; }
   .nye-fw{ transform-box:fill-box; transform-origin:center; animation:nyeBurst var(--bd,2.8s) ease-out infinite; animation-delay:var(--bdl,0s); }
   @keyframes nyeBurst{ 0%{ transform:scale(.15); opacity:0 } 14%{ opacity:1 } 52%{ opacity:.9 } 100%{ transform:scale(1); opacity:0 } }
-  /* Año Nuevo: el logo de goods sale de una explosión */
-  .nye-hero-burst{ transform-box:fill-box; transform-origin:center; animation:nyeHeroBurst 1.7s ease-out .9s both; }
-  @keyframes nyeHeroBurst{ 0%{ transform:scale(.15); opacity:0 } 16%{ opacity:1 } 55%{ opacity:.85 } 100%{ transform:scale(1.3); opacity:0 } }
-  .nye-hero-logo{ transform-box:fill-box; transform-origin:center; animation:nyeHeroLogo 1.15s cubic-bezier(.18,1.25,.3,1) 1.28s both; }
-  @keyframes nyeHeroLogo{ 0%{ transform:scale(.18); opacity:0 } 55%{ opacity:1 } 100%{ transform:scale(1); opacity:1 } }
+  /* Año Nuevo: el logo de goods estalla de una explosión central */
+  .nye-flash{ transform-box:fill-box; transform-origin:center; animation:nyeFlash 1.0s ease-out .5s both; }
+  @keyframes nyeFlash{ 0%{ transform:scale(.2); opacity:0 } 16%{ opacity:1 } 100%{ transform:scale(2.7); opacity:0 } }
+  .nye-wave{ transform-box:fill-box; transform-origin:center; animation:nyeWave 1.3s ease-out .55s both; }
+  @keyframes nyeWave{ 0%{ transform:scale(.12); opacity:0 } 20%{ opacity:.95 } 100%{ transform:scale(1.3); opacity:0 } }
+  .nye-rays{ transform-box:fill-box; transform-origin:center; animation:nyeRays 1.35s cubic-bezier(.12,.72,.24,1) .55s both; }
+  @keyframes nyeRays{ 0%{ transform:scale(.06); opacity:0 } 22%{ opacity:1 } 68%{ opacity:.92 } 100%{ transform:scale(1.12); opacity:0 } }
+  .nye-hero-logo{ transform-box:fill-box; transform-origin:center; animation:nyeHeroLogo 1.0s cubic-bezier(.18,1.42,.3,1) 1.0s both; }
+  @keyframes nyeHeroLogo{ 0%{ transform:scale(.05); opacity:0 } 44%{ opacity:1 } 100%{ transform:scale(1); opacity:1 } }
   @media (prefers-reduced-motion: reduce){
     .xmas-flake, .xmas-star, .xmas-gleam, .nye-fw{ animation:none !important; }
   }
@@ -1200,7 +1204,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <svg class="hol-sky hol-sky-nye" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <filter id="holFwGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      <filter id="holHeroGlow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="4.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="holHeroGlow" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="3.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <radialGradient id="holCityGlow" cx="50%" cy="100%" r="72%">
         <stop offset="0" stop-color="#E9C987" stop-opacity=".30"/>
         <stop offset="46%" stop-color="#C98A3E" stop-opacity=".10"/>
@@ -1812,10 +1816,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   // Arma los fuegos artificiales a pantalla completa (escena de Año Nuevo)
-  function buildCineFireworks(host, reduce){
+  function buildCineFireworks(host, reduce, narrow){
     if (!host) return;
     const COLORS = ['#F3D27A', '#F6E4B6', '#FBF4E2', '#9FC3EF', '#E9A6B8'];
-    const BURSTS = [
+    let BURSTS = [
       { x:300,  y:206, c:0, R:58, bd:'3.0s', dl:'0s'    },
       { x:980,  y:176, c:1, R:52, bd:'3.4s', dl:'-1.2s' },
       { x:640,  y:138, c:2, R:64, bd:'2.7s', dl:'-0.6s' },
@@ -1824,9 +1828,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       { x:470,  y:300, c:4, R:34, bd:'3.3s', dl:'-2.4s' },
       { x:820,  y:326, c:1, R:46, bd:'2.8s', dl:'-0.9s' }
     ];
+    // En celular menos fuegos y menos rayos: igual de lindo, mucho más estable.
+    if (narrow) BURSTS = [BURSTS[2], BURSTS[0], BURSTS[1], BURSTS[4], BURSTS[5]];
+    const N = narrow ? 12 : 16;
     let html = '';
     BURSTS.forEach(b => {
-      const col = COLORS[b.c]; let rays = ''; const N = 16;
+      const col = COLORS[b.c]; let rays = '';
       for (let k = 0; k < N; k++){
         const a = (k / N) * Math.PI * 2;
         const x2 = (Math.cos(a)*b.R).toFixed(1), y2 = (Math.sin(a)*b.R).toFixed(1);
@@ -1836,8 +1843,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
       rays += '<circle cx="0" cy="0" r="2.4" fill="#FBF4E2"/>';
       const inner = reduce
-        ? '<g transform="scale(0.85)" style="opacity:.9"><g filter="url(#holFwGlow)">' + rays + '</g></g>'
-        : '<g class="nye-fw" style="--bd:' + b.bd + ';--bdl:' + b.dl + '"><g filter="url(#holFwGlow)">' + rays + '</g></g>';
+        ? '<g transform="scale(0.85)" style="opacity:.9">' + rays + '</g>'
+        : '<g class="nye-fw" style="--bd:' + b.bd + ';--bdl:' + b.dl + '">' + rays + '</g>';
       html += '<g transform="translate(' + b.x + ',' + b.y + ')">' + inner + '</g>';
     });
     host.innerHTML = html;
@@ -1857,23 +1864,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Explosión central de la que "salta" el logo de goods (escena de Año Nuevo)
   function buildNyeHero(host, reduce){
     if (!host) return;
-    const cx = 640, cy = 300, R = 158, N = 22;
-    let rays = '';
+    const cx = 640, cy = 300;
+    const Rlong = 174, Rshort = 106, N = 24, M = 16;
+    let longRays = '', shortRays = '';
     for (let k = 0; k < N; k++){
       const a = (k / N) * Math.PI * 2;
-      const x2 = (Math.cos(a)*R).toFixed(1), y2 = (Math.sin(a)*R).toFixed(1);
-      const xi = (Math.cos(a)*R*0.26).toFixed(1), yi = (Math.sin(a)*R*0.26).toFixed(1);
-      const col = (k % 3 === 0) ? '#F3D27A' : '#FBF4E2';
-      rays += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="2.2" stroke-linecap="round"/>';
-      rays += '<circle cx="' + x2 + '" cy="' + y2 + '" r="2.6" fill="' + col + '"/>';
+      const x2 = (Math.cos(a)*Rlong).toFixed(1), y2 = (Math.sin(a)*Rlong).toFixed(1);
+      const xi = (Math.cos(a)*Rlong*0.34).toFixed(1), yi = (Math.sin(a)*Rlong*0.34).toFixed(1);
+      const col = (k % 2 === 0) ? '#F3D27A' : '#FBF4E2';
+      longRays += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="2.4" stroke-linecap="round"/>';
+      longRays += '<circle cx="' + x2 + '" cy="' + y2 + '" r="2.8" fill="' + col + '"/>';
     }
-    const logoInner = '<g filter="url(#holHeroGlow)"><g transform="translate(' + (cx-60) + ',' + (cy-104) + ') scale(2.0)">' + goodsLockup('#FBF4E2', '#CBA24F', '#FBF4E2') + '</g></g>';
+    for (let k = 0; k < M; k++){
+      const a = ((k + 0.5) / M) * Math.PI * 2;
+      const x2 = (Math.cos(a)*Rshort).toFixed(1), y2 = (Math.sin(a)*Rshort).toFixed(1);
+      const xi = (Math.cos(a)*Rshort*0.2).toFixed(1), yi = (Math.sin(a)*Rshort*0.2).toFixed(1);
+      shortRays += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#FFE9A8" stroke-width="4.2" stroke-linecap="round"/>';
+    }
+    const flash = '<circle r="50" fill="#FFF7E6"/><circle r="24" fill="#FFFFFF"/>';
+    const wave  = '<circle r="150" fill="none" stroke="#F6E4B6" stroke-width="3.4"/>';
+    const logoInner = '<g filter="url(#holHeroGlow)"><g transform="translate(' + (cx-63) + ',' + (cy-110) + ') scale(2.1)">' + goodsLockup('#FBF4E2', '#CBA24F', '#FBF4E2') + '</g></g>';
     if (reduce){
       host.innerHTML =
-        '<g transform="translate(' + cx + ',' + cy + ')" opacity=".55"><g filter="url(#holHeroGlow)">' + rays + '</g></g>' + logoInner;
+        '<g transform="translate(' + cx + ',' + cy + ')" opacity=".6">' + shortRays + longRays + '</g>' + logoInner;
     } else {
       host.innerHTML =
-        '<g class="nye-hero-burst" transform="translate(' + cx + ',' + cy + ')"><g filter="url(#holHeroGlow)">' + rays + '</g></g>' +
+        '<g transform="translate(' + cx + ',' + cy + ')">' +
+          '<g class="nye-wave">' + wave + '</g>' +
+          '<g class="nye-rays">' + shortRays + longRays + '</g>' +
+          '<g class="nye-flash">' + flash + '</g>' +
+        '</g>' +
         '<g class="nye-hero-logo">' + logoInner + '</g>';
     }
   }
@@ -1883,10 +1903,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const hol = document.getElementById('holidayIntro');
     if (!hol || holBusy) { if (onDone) onDone(); return; }
     const isNye = variant === 'nye';
-    // El saludo cinematográfico se muestra una sola vez por visita y por fecha;
-    // después va directo a elegir horario.
-    const seenKey = isNye ? 'hol_greet_seen_nye' : 'hol_greet_seen_xmas';
-    try { if (sessionStorage.getItem(seenKey) === '1') { if (onDone) onDone(); return; } sessionStorage.setItem(seenKey, '1'); } catch(e){}
+    // El saludo cinematográfico se reproduce cada vez que el cliente toca
+    // "Reservar" (es corto y se puede saltar tocando la pantalla).
     holBusy = true;
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const skyX = hol.querySelector('.hol-sky:not(.hol-sky-nye)');
@@ -1901,9 +1919,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (skyN) skyN.style.display = '';
       if (ti) ti.textContent = '¡Feliz Año Nuevo!';
       if (su) su.innerHTML = 'Que tengas un gran 2027. <b>Nos vemos en la silla.</b>';
-      fillStars(hol.querySelector('[data-stars-nye]'), 80, 520);
-      buildCineFireworks(hol.querySelector('[data-fw-nye]'), reduce);
-      buildNyeHero(hol.querySelector('[data-hero]'), reduce);
+      // Encuadre responsivo: en celular la cámara se acerca a la explosión central.
+      const narrowN = window.innerWidth < 760;
+      if (skyN){
+        skyN.setAttribute('viewBox', narrowN ? '340 30 600 600' : '0 0 1280 720');
+        skyN.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      }
+      fillStars(hol.querySelector('[data-stars-nye]'), narrowN ? 54 : 80, 520);
+      buildCineFireworks(hol.querySelector('[data-fw-nye]'), reduce, narrowN);
+      // La explosión central siempre anima: es un momento breve que el cliente
+      // dispara al tocar (no es movimiento ambiental), así se ve aunque el
+      // sistema tenga "reducir movimiento" activado.
+      buildNyeHero(hol.querySelector('[data-hero]'), false);
       const snowHost = hol.querySelector('[data-snow]'); if (snowHost) snowHost.innerHTML = ''; // sin nieve sobre los fuegos
     } else {
       if (skyN) skyN.style.display = 'none';
