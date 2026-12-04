@@ -136,8 +136,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ---------- NAV ---------- */
   header.nav{
     position:fixed; top:0; left:0; right:0; z-index:100;
-    background:rgba(10,25,48,0.92);
-    backdrop-filter:blur(8px);
+    background:rgba(10,25,48,0.97);
     border-bottom:1px solid var(--line-dark);
   }
   .nav-inner{
@@ -1027,9 +1026,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @keyframes xmasGl{ 0%,100%{ opacity:.3 } 50%{ opacity:1 } }
   /* Año Nuevo: fuegos artificiales */
   .nye-fx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:4; }
-  .nye-fw{ transform-box:fill-box; transform-origin:center; animation:nyeBurst var(--bd,2.8s) ease-out infinite; animation-delay:var(--bdl,0s); }
+  .nye-fw{ transform-box:fill-box; transform-origin:center; will-change:transform, opacity; animation:nyeBurst var(--bd,2.8s) ease-out infinite; animation-delay:var(--bdl,0s); }
   @keyframes nyeBurst{ 0%{ transform:scale(.15); opacity:0 } 14%{ opacity:1 } 52%{ opacity:.9 } 100%{ transform:scale(1); opacity:0 } }
   /* Año Nuevo: el logo de goods estalla de una explosión central */
+  .nye-flash, .nye-wave, .nye-rays, .nye-hero-logo{ will-change:transform, opacity; }
   .nye-flash{ transform-box:fill-box; transform-origin:center; animation:nyeFlash 1.0s ease-out .5s both; }
   @keyframes nyeFlash{ 0%{ transform:scale(.2); opacity:0 } 16%{ opacity:1 } 100%{ transform:scale(2.7); opacity:0 } }
   .nye-wave{ transform-box:fill-box; transform-origin:center; animation:nyeWave 1.3s ease-out .55s both; }
@@ -1137,8 +1137,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </radialGradient>
       <linearGradient id="holRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E4B6"/><stop offset="1" stop-color="#C79A4E"/></linearGradient>
       <linearGradient id="holTrailG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6E4B6" stop-opacity="0"/><stop offset="100%" stop-color="#F6E4B6" stop-opacity=".5"/></linearGradient>
-      <filter id="holSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
-      <filter id="holNoseBlur" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+      <radialGradient id="holNoseHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF7A5B" stop-opacity=".95"/><stop offset="38%" stop-color="#FF5B4A" stop-opacity=".55"/><stop offset="100%" stop-color="#FF5B4A" stop-opacity="0"/></radialGradient>
       <clipPath id="holMoonClip"><circle cx="896" cy="232" r="130"/></clipPath>
       <linearGradient id="holMoonMark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBAC66"/><stop offset="1" stop-color="#A5853F"/></linearGradient>
       <g id="holDeer">
@@ -1175,7 +1174,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </g>
     </g>
     <g class="hol-fly"><g class="hol-bob">
-      <path d="M70 250 C200 250 360 250 470 250" stroke="url(#holTrailG)" stroke-width="10" fill="none" stroke-linecap="round" opacity=".5" filter="url(#holSoft)"/>
+      <path d="M70 250 C200 250 360 250 470 250" stroke="url(#holTrailG)" stroke-width="10" fill="none" stroke-linecap="round" opacity=".42"/>
       <g transform="translate(150,194)">
         <path d="M4 100 C-5 100 -7 90 4 89 L98 89 C112 89 112 102 99 103 C108 95 101 91 93 91 L8 91" fill="none" stroke="#0c1222" stroke-width="5.5" stroke-linecap="round"/>
         <path d="M16 91 C3 66 3 34 31 28 C52 24 63 29 67 35 C50 35 40 50 40 72 L42 91 Z" fill="#0c1222"/>
@@ -1195,7 +1194,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <g transform="translate(490,186) scale(1.0)"><use href="#holDeer"/></g>
       <g transform="translate(588,182) scale(1.03)">
         <use href="#holDeer"/>
-        <circle class="hol-nose" cx="112" cy="30" r="13" fill="url(#holNoseG)" filter="url(#holNoseBlur)"/>
+        <circle class="hol-nose" cx="110" cy="29" r="14" fill="url(#holNoseHalo)"/>
         <circle class="hol-nose" cx="110" cy="29" r="3.4" fill="#FF5B4A"/>
       </g>
     </g></g>
@@ -1203,8 +1202,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Escena alternativa de Año Nuevo: cielo estrellado + fuegos artificiales (se arman por JS) -->
   <svg class="hol-sky hol-sky-nye" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <filter id="holFwGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      <filter id="holHeroGlow" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="3.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="holLogoHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF3D4" stop-opacity=".85"/><stop offset="42%" stop-color="#F6E4B6" stop-opacity=".38"/><stop offset="100%" stop-color="#F6E4B6" stop-opacity="0"/></radialGradient>
       <radialGradient id="holCityGlow" cx="50%" cy="100%" r="72%">
         <stop offset="0" stop-color="#E9C987" stop-opacity=".30"/>
         <stop offset="46%" stop-color="#C98A3E" stop-opacity=".10"/>
@@ -1829,8 +1827,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       { x:820,  y:326, c:1, R:46, bd:'2.8s', dl:'-0.9s' }
     ];
     // En celular menos fuegos y menos rayos: igual de lindo, mucho más estable.
-    if (narrow) BURSTS = [BURSTS[2], BURSTS[0], BURSTS[1], BURSTS[4], BURSTS[5]];
-    const N = narrow ? 12 : 16;
+    if (narrow) BURSTS = [BURSTS[2], BURSTS[0], BURSTS[4], BURSTS[5]];
+    const N = narrow ? 10 : 16;
     let html = '';
     BURSTS.forEach(b => {
       const col = COLORS[b.c]; let rays = '';
@@ -1883,7 +1881,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     const flash = '<circle r="50" fill="#FFF7E6"/><circle r="24" fill="#FFFFFF"/>';
     const wave  = '<circle r="150" fill="none" stroke="#F6E4B6" stroke-width="3.4"/>';
-    const logoInner = '<g filter="url(#holHeroGlow)"><g transform="translate(' + (cx-63) + ',' + (cy-110) + ') scale(2.1)">' + goodsLockup('#FBF4E2', '#CBA24F', '#FBF4E2') + '</g></g>';
+    // Glow con gradiente (sin filtro SVG) para que escalar el logo no cueste repintar cada frame.
+    const logoInner = '<circle cx="' + cx + '" cy="' + (cy+4) + '" r="150" fill="url(#holLogoHalo)"/>' +
+      '<g transform="translate(' + (cx-63) + ',' + (cy-110) + ') scale(2.1)">' + goodsLockup('#FBF4E2', '#CBA24F', '#FBF4E2') + '</g>';
     if (reduce){
       host.innerHTML =
         '<g transform="translate(' + cx + ',' + cy + ')" opacity=".6">' + shortRays + longRays + '</g>' + logoInner;
@@ -1925,7 +1925,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         skyN.setAttribute('viewBox', narrowN ? '340 30 600 600' : '0 0 1280 720');
         skyN.setAttribute('preserveAspectRatio', 'xMidYMid slice');
       }
-      fillStars(hol.querySelector('[data-stars-nye]'), narrowN ? 54 : 80, 520);
+      fillStars(hol.querySelector('[data-stars-nye]'), narrowN ? 40 : 80, 520);
       buildCineFireworks(hol.querySelector('[data-fw-nye]'), reduce, narrowN);
       // La explosión central siempre anima: es un momento breve que el cliente
       // dispara al tocar (no es movimiento ambiental), así se ve aunque el
@@ -2863,8 +2863,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
         rays += '<circle cx="0" cy="0" r="1.6" fill="#FBF4E2"/>';
         const inner = reduce
-          ? '<g transform="scale(0.8)" style="opacity:.9"><g filter="url(#nyeGlow)">' + rays + '</g></g>'
-          : '<g class="nye-fw" style="--bd:' + b.bd + ';--bdl:' + b.dl + '"><g filter="url(#nyeGlow)">' + rays + '</g></g>';
+          ? '<g transform="scale(0.8)" style="opacity:.9">' + rays + '</g>'
+          : '<g class="nye-fw" style="--bd:' + b.bd + ';--bdl:' + b.dl + '">' + rays + '</g>';
         html += '<g class="nye-pos" data-fx="' + b.fx + '" data-fy="' + b.fy + '">' + inner + '</g>';
       });
       host.innerHTML = html;
@@ -3009,24 +3009,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* ---------- Barra de progreso + el inicio se aleja suave al bajar ---------- */
   const bar = document.querySelector('.scroll-progress');
   const heroInner = hero && hero.querySelector('.hero-inner');
-  let ticking = false;
+  let ticking = false, docMax = 0, heroH = 0;
+  // Se miden una vez (y al redimensionar), no en cada frame de scroll: así el
+  // scroll no fuerza un reflow por cuadro y va fluido en todos los dispositivos.
+  function recalcMetrics(){
+    docMax = document.documentElement.scrollHeight - window.innerHeight;
+    heroH = hero ? hero.offsetHeight : 0;
+  }
   function onScroll(){
     const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
-    if (heroInner && !reduced){
-      const h = hero.offsetHeight;
-      if (y < h){
-        heroInner.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
-        heroInner.style.opacity = String(Math.max(0, 1 - y / (h * 0.85)).toFixed(3));
-      }
+    if (bar) bar.style.transform = 'scaleX(' + (docMax > 0 ? Math.min(1, y / docMax) : 0) + ')';
+    if (heroInner && !reduced && y < heroH){
+      heroInner.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
+      heroInner.style.opacity = String(Math.max(0, 1 - y / (heroH * 0.85)).toFixed(3));
     }
     ticking = false;
   }
   window.addEventListener('scroll', () => {
     if (!ticking){ ticking = true; requestAnimationFrame(onScroll); }
   }, {passive:true});
-  onScroll();
+  window.addEventListener('resize', recalcMetrics, {passive:true});
+  window.addEventListener('load', recalcMetrics);
+  // Recalcular cuando el contenido dinámico (tarjetas de Fiestas, etc.) cambia la altura.
+  [400, 1200, 2500].forEach(ms => setTimeout(recalcMetrics, ms));
+  recalcMetrics(); onScroll();
 
   /* ---------- Galería a pantalla completa ---------- */
   const lb = document.getElementById('lightbox');
