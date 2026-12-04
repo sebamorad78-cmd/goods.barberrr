@@ -260,9 +260,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* crest = logo de goods con gorro de Papá Noel */
   .hol-crest{ position:relative; display:block; }
   .hol-crest .hol-logo{ display:block; width:100%; height:100%; }
-  .hol-crest .hol-hat{ position:absolute; left:50%; top:-14%; width:118%; height:auto; transform:translateX(-56%) rotate(-3deg);
-    transform-origin:60% 80%; animation:holHatSway 3.6s ease-in-out 1.3s infinite; }
-  @keyframes holHatSway{ 0%,100%{ transform:translateX(-56%) rotate(-3deg);} 50%{ transform:translateX(-56%) rotate(1.5deg);} }
+  .hol-crest .hol-hat{ position:absolute; left:-24%; top:-40%; width:104%; height:auto; transform:rotate(-10deg);
+    transform-origin:bottom left; filter:drop-shadow(0 4px 7px rgba(0,0,0,.34)); animation:holHatSway 3.8s ease-in-out 1.3s infinite; }
+  @keyframes holHatSway{ 0%,100%{ transform:rotate(-10deg);} 50%{ transform:rotate(-6deg);} }
   .hol-wave{ transform-origin:50% 92%; filter:drop-shadow(0 8px 20px rgba(0,0,0,.4)) drop-shadow(0 0 22px rgba(246,228,182,.18)); }
   .hol-wave .wv{ transform-origin:50% 92%; animation:holWave 1.25s ease-in-out 2s infinite; }
   @keyframes holWave{ 0%,100%{ transform:rotate(-16deg);} 50%{ transform:rotate(16deg);} }
@@ -327,10 +327,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   /* --- Gorrito de Papá Noel en botones y en el logo de la intro (desde la semana del 15) --- */
   .has-santa-hat{ position:relative; overflow:visible; }
-  .santa-hat{ position:absolute; top:-15px; left:-7px; width:42px; height:32px; z-index:4; pointer-events:none;
-    transform:rotate(-16deg); transform-origin:bottom right; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+  .btn.has-santa-hat, .fc-btn.has-santa-hat{ overflow:visible; }   /* gana a .btn{overflow:hidden} */
+  .santa-hat{ position:absolute; top:-24px; left:-6px; width:50px; height:auto; z-index:7; pointer-events:none;
+    transform:rotate(-8deg); transform-origin:bottom left; filter:drop-shadow(0 4px 7px rgba(0,0,0,.34)); }
   .cine-crest{ position:relative; display:inline-block; }
-  .cine-crest .santa-hat{ width:48px; height:36px; top:-20px; left:-12px; }
+  .cine-crest .santa-hat{ width:70px; top:-34px; left:-20px; }
 
   /* ---- Cartel dentro de la sección Fiestas ---- */
   .hol-band{ position:relative; overflow:hidden; border-radius:6px; margin-bottom:20px;
@@ -1028,6 +1029,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .nye-fx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:4; }
   .nye-fw{ transform-box:fill-box; transform-origin:center; animation:nyeBurst var(--bd,2.8s) ease-out infinite; animation-delay:var(--bdl,0s); }
   @keyframes nyeBurst{ 0%{ transform:scale(.15); opacity:0 } 14%{ opacity:1 } 52%{ opacity:.9 } 100%{ transform:scale(1); opacity:0 } }
+  /* Año Nuevo: el logo de goods sale de una explosión */
+  .nye-hero-burst{ transform-box:fill-box; transform-origin:center; animation:nyeHeroBurst 1.7s ease-out .9s both; }
+  @keyframes nyeHeroBurst{ 0%{ transform:scale(.15); opacity:0 } 16%{ opacity:1 } 55%{ opacity:.85 } 100%{ transform:scale(1.3); opacity:0 } }
+  .nye-hero-logo{ transform-box:fill-box; transform-origin:center; animation:nyeHeroLogo 1.15s cubic-bezier(.18,1.25,.3,1) 1.28s both; }
+  @keyframes nyeHeroLogo{ 0%{ transform:scale(.18); opacity:0 } 55%{ opacity:1 } 100%{ transform:scale(1); opacity:1 } }
   @media (prefers-reduced-motion: reduce){
     .xmas-flake, .xmas-star, .xmas-gleam, .nye-fw{ animation:none !important; }
   }
@@ -1129,6 +1135,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <linearGradient id="holTrailG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6E4B6" stop-opacity="0"/><stop offset="100%" stop-color="#F6E4B6" stop-opacity=".5"/></linearGradient>
       <filter id="holSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
       <filter id="holNoseBlur" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+      <clipPath id="holMoonClip"><circle cx="896" cy="232" r="130"/></clipPath>
+      <linearGradient id="holMoonMark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBAC66"/><stop offset="1" stop-color="#A5853F"/></linearGradient>
       <g id="holDeer">
         <path d="M30 57 C20 71 12 85 5 99" stroke="#0c1222" stroke-width="4.6" fill="none" stroke-linecap="round"/>
         <path d="M39 59 C31 73 25 87 19 101" stroke="#0c1222" stroke-width="4.6" fill="none" stroke-linecap="round"/>
@@ -1147,9 +1155,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <g class="hol-stars" data-stars fill="#fff"></g>
     <circle class="hol-moonHalo" cx="896" cy="232" r="230" fill="url(#holMoonGlow)"/>
     <circle cx="896" cy="232" r="130" fill="url(#holMoon)"/>
-    <circle cx="854" cy="196" r="19" fill="#E4CC88" opacity=".42"/>
-    <circle cx="920" cy="218" r="12" fill="#E4CC88" opacity=".38"/>
-    <circle cx="888" cy="272" r="15" fill="#E4CC88" opacity=".33"/>
+    <circle cx="826" cy="186" r="15" fill="#E4CC88" opacity=".28"/>
+    <circle cx="952" cy="270" r="12" fill="#E4CC88" opacity=".24"/>
+    <!-- Emblema de goods embozado en la luna -->
+    <g clip-path="url(#holMoonClip)" opacity="0.6">
+      <g transform="translate(842,158) scale(1.8)">
+        <rect x="9" y="3" width="42" height="23" rx="7" fill="url(#holMoonMark)"/>
+        <rect x="15" y="21" width="4" height="6" fill="#8c6f34"/><rect x="23" y="21" width="4" height="6" fill="#8c6f34"/>
+        <rect x="31" y="21" width="4" height="6" fill="#8c6f34"/><rect x="39" y="21" width="4" height="6" fill="#8c6f34"/>
+        <circle cx="30" cy="40" r="13" fill="url(#holMoonMark)"/>
+        <text x="30" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#8c6f34">8</text>
+        <rect x="13" y="52" width="34" height="26" rx="9" fill="url(#holMoonMark)"/>
+        <rect x="18" y="62" width="24" height="2.5" rx="1.25" fill="#8c6f34"/>
+        <rect x="18" y="68" width="16" height="2.5" rx="1.25" fill="#8c6f34"/>
+      </g>
+    </g>
     <g class="hol-fly"><g class="hol-bob">
       <path d="M70 250 C200 250 360 250 470 250" stroke="url(#holTrailG)" stroke-width="10" fill="none" stroke-linecap="round" opacity=".5" filter="url(#holSoft)"/>
       <g transform="translate(150,194)">
@@ -1180,6 +1200,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <svg class="hol-sky hol-sky-nye" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <filter id="holFwGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="holHeroGlow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="4.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <radialGradient id="holCityGlow" cx="50%" cy="100%" r="72%">
         <stop offset="0" stop-color="#E9C987" stop-opacity=".30"/>
         <stop offset="46%" stop-color="#C98A3E" stop-opacity=".10"/>
@@ -1189,6 +1210,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <rect x="0" y="330" width="1280" height="390" fill="url(#holCityGlow)"/>
     <g class="hol-stars" data-stars-nye fill="#fff"></g>
     <g class="nye-cine-fw" data-fw-nye></g>
+    <g class="nye-hero" data-hero></g>
   </svg>
   <div class="hol-fx hol-fx-snow" data-snow></div>
   <div class="hol-stage hol-stage-low">
@@ -1495,28 +1517,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <rect x="18" y="62" width="24" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
             <rect x="18" y="68" width="16" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
           </svg>
-          <svg class="hol-hat" viewBox="0 0 86 62" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs><linearGradient id="holHatR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8564F"/><stop offset="1" stop-color="#B9322E"/></linearGradient></defs>
-            <path d="M14 44 C16 28 30 12 56 8 C70 6 80 12 74 22 C66 36 44 44 20 46 C16 46 13 46 14 44 Z" fill="url(#holHatR2)"/>
-            <path d="M13 43 C30 40 30 52 14 54 C8 54 7 44 13 43 Z" fill="#F6F8FB"/>
-            <ellipse cx="74" cy="12" rx="8" ry="8" fill="#F6F8FB"/>
-          </svg>
+          <img class="hol-hat" src="app/img/santa-hat.png" alt="" aria-hidden="true" draggable="false">
         </div>
         <div class="hol-band-txt">
           <div class="hol-eyebrow">goods · Barber Studio</div>
           <div class="hol-title">¡Felices Fiestas!</div>
           <div class="hol-sub">Gracias por elegirnos. <b>Nos vemos en la silla.</b></div>
         </div>
-        <svg class="hol-wave" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <g class="wv">
-            <rect x="27" y="22" width="7.2" height="34" rx="3.6" fill="#F6F8FB"/>
-            <rect x="35" y="17" width="7.4" height="39" rx="3.7" fill="#F6F8FB"/>
-            <rect x="43.2" y="19" width="7.4" height="37" rx="3.7" fill="#F6F8FB"/>
-            <rect x="51.4" y="24" width="7" height="32" rx="3.5" fill="#F6F8FB"/>
-            <rect x="25" y="44" width="36" height="26" rx="13" fill="#F6F8FB"/>
-            <path d="M26 52 C19 50 15 55 18 60 C20 63 25 64 29 63 Z" fill="#F6F8FB"/>
-            <rect x="25" y="64" width="36" height="10" rx="5" fill="#fff"/>
-            <path d="M26 72 L60 72 L57 90 C57 93 54 94 51 94 L35 94 C32 94 29 93 29 90 Z" fill="#C0352F"/>
+        <svg class="hol-wave hol-sign" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="holSignBg" cx="42%" cy="34%" r="72%"><stop offset="0" stop-color="#20386a"/><stop offset="100%" stop-color="#0b1838"/></radialGradient>
+            <linearGradient id="holSignRing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E4B6"/><stop offset="1" stop-color="#C79A4E"/></linearGradient>
+          </defs>
+          <circle cx="40" cy="48" r="33" fill="url(#holSignBg)" stroke="url(#holSignRing)" stroke-width="2.3"/>
+          <g transform="translate(16,16) scale(0.8)">
+            <rect x="9" y="3" width="42" height="23" rx="7" fill="#EEF2F7"/>
+            <rect x="15" y="21" width="4" height="6" fill="#0A1930"/><rect x="23" y="21" width="4" height="6" fill="#0A1930"/>
+            <rect x="31" y="21" width="4" height="6" fill="#0A1930"/><rect x="39" y="21" width="4" height="6" fill="#0A1930"/>
+            <circle cx="30" cy="40" r="13" fill="#EEF2F7"/>
+            <text x="30" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#0A1930">8</text>
+            <rect x="13" y="52" width="34" height="26" rx="9" fill="#EEF2F7"/>
+            <rect x="18" y="62" width="24" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
+            <rect x="18" y="68" width="16" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
           </g>
         </svg>
       </div>
@@ -1755,11 +1777,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return localDateKey(new Date()) >= '2026-12-15';
   }
   const SANTA_HAT =
-    '<svg class="santa-hat" viewBox="0 0 86 62" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
-      '<path d="M14 44 C16 28 30 12 56 8 C70 6 80 12 74 22 C66 36 44 44 20 46 C16 46 13 46 14 44 Z" fill="#D94A44"/>' +
-      '<path d="M13 43 C30 40 30 52 14 54 C8 54 7 44 13 43 Z" fill="#F6F8FB"/>' +
-      '<ellipse cx="74" cy="12" rx="8" ry="8" fill="#F6F8FB"/>' +
-    '</svg>';
+    '<img class="santa-hat" src="app/img/santa-hat.png" alt="" aria-hidden="true" draggable="false">';
   function decorateSantaHats(){
     if (!hatsActive()) return;
     // un gorrito en cada botón de la sección de turnos
@@ -1823,6 +1841,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     host.innerHTML = html;
   }
 
+  // El logo de goods (marca recortadora) como vector, para la explosión de Año Nuevo
+  function goodsMarkSVG(){
+    return '<rect x="9" y="3" width="42" height="23" rx="7" fill="#FBF4E2"/>' +
+      '<rect x="15" y="21" width="4" height="6" fill="#CBA24F"/><rect x="23" y="21" width="4" height="6" fill="#CBA24F"/>' +
+      '<rect x="31" y="21" width="4" height="6" fill="#CBA24F"/><rect x="39" y="21" width="4" height="6" fill="#CBA24F"/>' +
+      '<circle cx="30" cy="40" r="13" fill="#FBF4E2"/>' +
+      '<text x="30" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#B58532">8</text>' +
+      '<rect x="13" y="52" width="34" height="26" rx="9" fill="#FBF4E2"/>' +
+      '<rect x="18" y="62" width="24" height="2.5" rx="1.25" fill="#CBA24F"/>' +
+      '<rect x="18" y="68" width="16" height="2.5" rx="1.25" fill="#CBA24F"/>';
+  }
+  // Explosión central de la que "salta" el logo de goods (escena de Año Nuevo)
+  function buildNyeHero(host, reduce){
+    if (!host) return;
+    const cx = 640, cy = 300, R = 158, N = 22;
+    let rays = '';
+    for (let k = 0; k < N; k++){
+      const a = (k / N) * Math.PI * 2;
+      const x2 = (Math.cos(a)*R).toFixed(1), y2 = (Math.sin(a)*R).toFixed(1);
+      const xi = (Math.cos(a)*R*0.26).toFixed(1), yi = (Math.sin(a)*R*0.26).toFixed(1);
+      const col = (k % 3 === 0) ? '#F3D27A' : '#FBF4E2';
+      rays += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="2.2" stroke-linecap="round"/>';
+      rays += '<circle cx="' + x2 + '" cy="' + y2 + '" r="2.6" fill="' + col + '"/>';
+    }
+    const logoInner = '<g filter="url(#holHeroGlow)"><g transform="translate(' + (cx-60) + ',' + (cy-80) + ') scale(2.0)">' + goodsMarkSVG() + '</g></g>';
+    if (reduce){
+      host.innerHTML =
+        '<g transform="translate(' + cx + ',' + cy + ')" opacity=".55"><g filter="url(#holHeroGlow)">' + rays + '</g></g>' + logoInner;
+    } else {
+      host.innerHTML =
+        '<g class="nye-hero-burst" transform="translate(' + cx + ',' + cy + ')"><g filter="url(#holHeroGlow)">' + rays + '</g></g>' +
+        '<g class="nye-hero-logo">' + logoInner + '</g>';
+    }
+  }
+
   let holBusy = false;
   function runHolidayIntro(onDone, variant){
     const hol = document.getElementById('holidayIntro');
@@ -1848,6 +1901,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (su) su.innerHTML = 'Que tengas un gran 2027. <b>Nos vemos en la silla.</b>';
       fillStars(hol.querySelector('[data-stars-nye]'), 80, 520);
       buildCineFireworks(hol.querySelector('[data-fw-nye]'), reduce);
+      buildNyeHero(hol.querySelector('[data-hero]'), reduce);
       const snowHost = hol.querySelector('[data-snow]'); if (snowHost) snowHost.innerHTML = ''; // sin nieve sobre los fuegos
     } else {
       if (skyN) skyN.style.display = 'none';
