@@ -1054,6 +1054,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .fc-bar{ height:4px; border-radius:2px; background:var(--paper-2); overflow:hidden; margin:18px 0 22px; }
   .fc-bar i{ display:block; height:100%; border-radius:2px; background:var(--blue-accent); transition:width .6s ease; }
   .fc-btn{ width:100%; justify-content:center; }
+  /* Toque festivo al tocar "Reservar": pop del botón + chispas doradas */
+  .fc-btn.fc-tap{ animation:fcTapPop .55s ease; }
+  @keyframes fcTapPop{ 0%{ transform:scale(1); } 30%{ transform:scale(1.045); } 100%{ transform:scale(1); } }
+  .fc-spark-layer{ position:fixed; inset:0; pointer-events:none; z-index:120; }
+  .fc-spark{ position:fixed; width:7px; height:7px; margin:-3.5px 0 0 -3.5px; border-radius:50%;
+    background:#FBF4E2; box-shadow:0 0 6px rgba(246,228,182,.9); animation:fcSpark .62s ease-out forwards; }
+  @keyframes fcSpark{ 0%{ transform:translate(0,0) scale(1); opacity:1; } 100%{ transform:translate(var(--dx,0),var(--dy,0)) scale(.2); opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .fc-btn.fc-tap{ animation:none; } }
   /* Pocos lugares: el aviso usa el mismo acento del sitio, sin colores nuevos */
   .fiesta-card.few .fc-flag{ display:inline-block; }
   .fiesta-card.few .fc-bar i{ background:var(--ink); }
@@ -1987,6 +1995,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     setTimeout(dismiss, 3200);
   }
 
+  // Al confirmar: si la fecha reservada es de Fiestas, se premia con la
+  // cinematografía completa (Navidad con la luna / Año Nuevo con la explosión);
+  // cualquier otra fecha muestra el saludo genérico de goods.
+  function playConfirmCinematic(dateKey){
+    const backToTicket = () => {
+      const c = document.getElementById('confirmMsg');
+      if (c) c.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    };
+    if (dateKey === '2026-12-24'){ runHolidayIntro(backToTicket, 'xmas'); }
+    else if (dateKey === '2026-12-31'){ runHolidayIntro(backToTicket, 'nye'); }
+    else { playThankYouCinematic(); }
+  }
+
   // ============================================================
   // ⚠️ CONFIGURACIÓN OBLIGATORIA — completar antes de publicar
   // Reemplazá estos dos valores con los de TU proyecto de Supabase.
@@ -2548,7 +2569,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       tStatus.textContent = 'Confirmado ✓';
       confirmMsg.classList.add('show');
       bookingJustConfirmed = true;
-      playThankYouCinematic();
+      // La cinematografía premia el turno YA confirmado: si la fecha es de
+      // Fiestas, sale la escena que corresponde; si no, el saludo genérico.
+      playConfirmCinematic(pick.date.key);
       state.time = null;
       timeGrid.querySelectorAll('.chip-time').forEach(c => {
         if (c.textContent === pick.time){ c.classList.remove('active'); c.disabled = true; }
@@ -2762,6 +2785,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // ¿Se pide "reducir movimiento"? (lo usan Navidad y Año Nuevo para dejar todo quieto y visible)
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+    // Toque festivo chico al tocar "Reservar": una lluvia breve de chispas doradas
+    // desde el botón. Es decorativo y liviano (se limpia solo). No bloquea nada.
+    function festiveTap(btn){
+      if (!btn) return;
+      btn.classList.add('fc-tap');
+      setTimeout(() => btn.classList.remove('fc-tap'), 560);
+      if (reduce) return; // sin chispas si se pidió reducir movimiento
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const layer = document.createElement('div');
+      layer.className = 'fc-spark-layer';
+      for (let i = 0; i < 10; i++){
+        const s = document.createElement('span');
+        s.className = 'fc-spark';
+        const a = (i / 10) * Math.PI * 2 + Math.random() * 0.5;
+        const d = 24 + Math.random() * 26;
+        s.style.left = cx + 'px'; s.style.top = cy + 'px';
+        s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(a) * d - 10).toFixed(1) + 'px');
+        if (i % 2) s.style.background = '#F3D27A';
+        layer.appendChild(s);
+      }
+      document.body.appendChild(layer);
+      setTimeout(() => layer.remove(), 720);
+    }
+
     // Rellena el cielo de una tarjeta con estrellas (y nieve en Navidad). Si se reduce el movimiento, queda quieto.
     function fillSky(sky, withSnow){
       if (!sky) return;
@@ -2871,16 +2920,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       card.querySelector('.fc-btn').addEventListener('click', () => {
         const btn = card.querySelector('.fc-btn');
         if (btn && btn.disabled) return;
-        // Al elegir un día de Fiestas: reproducimos la cinematografía (Papá Noel volando)
-        // y, al cerrarse, bajamos a la reserva con ese día ya seleccionado.
-        const goToBooking = () => {
-          const sec = document.getElementById('turnos');
-          if (sec) sec.scrollIntoView({ behavior:'smooth' });
-          const chip = datePicker.querySelector('.chip-date[data-key="' + key + '"]');
-          if (chip){ chip.click(); setTimeout(() => chip.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' }), 350); }
-        };
-        const variant = card.classList.contains('nye') ? 'nye' : 'xmas';
-        runHolidayIntro(goToBooking, variant);
+        // Un toque festivo chico (chispas) y bajamos directo a la reserva con ese
+        // día ya elegido. La cinematografía completa ahora premia la CONFIRMACIÓN.
+        festiveTap(btn);
+        const sec = document.getElementById('turnos');
+        if (sec) sec.scrollIntoView({ behavior:'smooth' });
+        const chip = datePicker.querySelector('.chip-date[data-key="' + key + '"]');
+        if (chip){ chip.click(); setTimeout(() => chip.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' }), 350); }
       });
     });
     decorateSantaHats(); // gorritos en los botones de Fiestas (si está activo)
