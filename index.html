@@ -1070,6 +1070,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .fiesta-card.few .fc-bar i{ background:var(--ink); }
   .fiesta-card.soldout .fc-num{ font-size:34px; color:#8a94a3; }
   .fiesta-card.soldout .fc-bar i{ background:var(--line); }
+  /* "Llenándose": sin número alto (desinfla), solo barra de ocupación + llamado a la acción */
+  .fiesta-card.filling .fc-num{ display:none; }
+  /* Gancho (pocos lugares / llenándose): el mensaje en dorado y con peso, para que empuje */
+  .xmas.few .fc-unit, .nye.few .fc-unit, .xmas.filling .fc-unit, .nye.filling .fc-unit{ color:var(--fg-gold); font-weight:700; font-size:16px; }
 
   /* Las fechas de Fiestas se destacan en el selector de días, con el acento del sitio */
   .date-picker:has(.chip-date.holiday){ padding-top:16px; } /* espacio para la etiqueta, solo si hay fechas de Fiestas */
@@ -2892,7 +2896,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         scene +
         '<div class="fc-head">' +
           '<span class="fc-eyebrow">' + h.label + ' · ' + h.sub + '</span>' +
-          '<span class="fc-flag" data-flag>Últimos lugares</span>' +
+          '<span class="fc-flag" data-flag>Se agotan</span>' +
         '</div>' +
         '<div class="fc-avail"><span class="fc-num" data-num>…</span><span class="fc-unit" data-lbl>verificando disponibilidad</span></div>' +
         '<div class="fc-bar"><i data-bar style="width:0%"></i></div>' +
@@ -3016,17 +3020,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const numEl = card.querySelector('[data-num]'), lblEl = card.querySelector('[data-lbl]'), barEl = card.querySelector('[data-bar]'), btn = card.querySelector('.fc-btn');
         // La barra muestra qué tan lleno está el día (ocupación): crece a medida que se reserva.
         const occ = r.total ? Math.round((r.total - r.free) / r.total * 100) : 0;
-        card.classList.remove('few', 'soldout');
+        card.classList.remove('few', 'soldout', 'filling');
         if (r.free <= 0){
           card.classList.add('soldout');
           numEl.textContent = 'Completo';
           lblEl.textContent = 'por este día'; barEl.style.width = '100%';
           btn.disabled = true; btn.textContent = 'Sin lugares';
-        } else {
+        } else if (r.free <= 6){
+          // Pocos lugares: gancho de escasez REAL — el número bajo tira solo.
+          card.classList.add('few');
           numEl.textContent = r.free;
-          lblEl.textContent = r.free === 1 ? 'lugar disponible' : 'lugares disponibles';
-          barEl.style.width = Math.max(occ, 4) + '%';
-          if (r.free <= 6) card.classList.add('few');
+          lblEl.textContent = r.free === 1 ? '¡Último lugar!' : '¡Últimos lugares!';
+          barEl.style.width = Math.max(occ, 20) + '%';
+          btn.disabled = false; btn.textContent = 'Reservar mi turno';
+        } else {
+          // Todavía hay lugar: no mostramos un número alto (desinflaría la urgencia).
+          // Se muestra el ritmo de ocupación con la barra + llamado a la acción.
+          card.classList.add('filling');
+          numEl.textContent = '';
+          lblEl.textContent = occ >= 60 ? 'Se está llenando rápido' : 'Asegurá tu lugar antes de que se llene';
+          barEl.style.width = Math.max(occ, 12) + '%';
           btn.disabled = false; btn.textContent = 'Reservar mi turno';
         }
       }
