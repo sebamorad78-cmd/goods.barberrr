@@ -1834,13 +1834,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // Un fuego premium centrado en (0,0): halo + rayos largos/cortos con punta +
     // anillo externo de chispas + núcleo brillante.
     function burstSvg(R, col){
-      let s = '<circle cx="0" cy="0" r="' + (R*0.9).toFixed(1) + '" fill="' + col + '" opacity="0.1"/>';
+      // glow suave en dos capas (resplandor difuso que cae de a poco)
+      let s = '<circle cx="0" cy="0" r="' + (R*1.18).toFixed(1) + '" fill="' + col + '" opacity="0.05"/>'
+            + '<circle cx="0" cy="0" r="' + (R*0.72).toFixed(1) + '" fill="' + col + '" opacity="0.12"/>';
       for (let k = 0; k < N; k++){
         const a = (k / N) * Math.PI * 2, long = (k % 2 === 0), rr = long ? R : R*0.6;
         const x2 = (Math.cos(a)*rr).toFixed(1), y2 = (Math.sin(a)*rr).toFixed(1);
         const xi = (Math.cos(a)*R*0.32).toFixed(1), yi = (Math.sin(a)*R*0.32).toFixed(1);
         s += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="' + (long?1.8:1.2) + '" stroke-linecap="round" opacity="' + (long?1:0.82) + '"/>';
         s += '<circle cx="' + x2 + '" cy="' + y2 + '" r="' + (long?2.1:1.4) + '" fill="' + col + '"/>';
+      }
+      // estelas tipo cascada (willow): chispas que caen desde las puntas de abajo,
+      // acelerando con la gravedad y apagándose — solo en la mitad inferior.
+      const TR = 6, steps = 4;
+      for (let t = 0; t < TR; t++){
+        const a = Math.PI*0.27 + (t/(TR-1))*Math.PI*0.46; // arco inferior (~48° a ~131°)
+        const tx = Math.cos(a)*R, ty = Math.sin(a)*R;
+        for (let j = 1; j <= steps; j++){
+          const x = (tx + Math.cos(a)*R*0.12*j).toFixed(1);
+          const y = (ty + R*0.30*j + R*0.045*j*j).toFixed(1); // cae y acelera
+          const op = (0.5*(1 - j/(steps+1))).toFixed(2);
+          const rr2 = (1.4*(1 - j*0.14)).toFixed(1);
+          s += '<circle cx="' + x + '" cy="' + y + '" r="' + rr2 + '" fill="' + col + '" opacity="' + op + '"/>';
+        }
       }
       const M = 14;
       for (let k = 0; k < M; k++){
