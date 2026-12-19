@@ -1026,8 +1026,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @keyframes xmasGl{ 0%,100%{ opacity:.3 } 50%{ opacity:1 } }
   /* Año Nuevo: fuegos artificiales */
   .nye-fx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:4; }
-  .nye-fw{ transform-box:fill-box; transform-origin:center; will-change:transform, opacity; animation:nyeBurst var(--bd,2.8s) ease-out infinite; animation-delay:var(--bdl,0s); }
-  @keyframes nyeBurst{ 0%{ transform:scale(.15); opacity:0 } 14%{ opacity:1 } 52%{ opacity:.9 } 100%{ transform:scale(1); opacity:0 } }
+  .nye-fw{ transform-box:fill-box; transform-origin:center; will-change:transform, opacity; animation:nyeBurst var(--bd,3s) ease-out infinite; animation-delay:var(--bdl,0s); }
+  @keyframes nyeBurst{ 0%{ transform:scale(.12); opacity:0 } 12%{ opacity:1 } 30%{ transform:scale(.92); opacity:1 } 64%{ opacity:.8 } 100%{ transform:scale(1.1); opacity:.16 } }
+  /* Fuegos "fijos": nunca desaparecen, laten suave — garantizan que cualquier captura salga llena */
+  .nye-steady{ transform-box:fill-box; transform-origin:center; will-change:transform, opacity; animation:nyeSteady var(--bd,3.6s) ease-in-out infinite; animation-delay:var(--bdl,0s); }
+  @keyframes nyeSteady{ 0%,100%{ transform:scale(.96); opacity:.7 } 50%{ transform:scale(1.04); opacity:1 } }
   /* Año Nuevo: el logo de goods estalla de una explosión central */
   .nye-flash, .nye-wave, .nye-rays, .nye-hero-logo{ will-change:transform, opacity; }
   .nye-flash{ transform-box:fill-box; transform-origin:center; animation:nyeFlash 1.0s ease-out .5s both; }
@@ -1039,7 +1042,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .nye-hero-logo{ transform-box:fill-box; transform-origin:center; animation:nyeHeroLogo 1.0s cubic-bezier(.18,1.42,.3,1) 1.0s both; }
   @keyframes nyeHeroLogo{ 0%{ transform:scale(.05); opacity:0 } 44%{ opacity:1 } 100%{ transform:scale(1); opacity:1 } }
   @media (prefers-reduced-motion: reduce){
-    .xmas-flake, .xmas-star, .xmas-gleam, .nye-fw{ animation:none !important; }
+    .xmas-flake, .xmas-star, .xmas-gleam, .nye-fw, .nye-steady{ animation:none !important; }
   }
   .fc-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:22px; }
   .fc-eyebrow{ font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.16em;
@@ -2877,30 +2880,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const host = card.querySelector('.nye-bursts');
       if (!svg || !host) return;
 
-      const COLORS = ['#F3D27A', '#E8564F', '#8ECBFF', '#7BE0A0', '#F0A9D6'];
-      // posición como fracción de la tarjeta (se convierte a px en size()), color, tamaño, duración y desfase
+      const COLORS = ['#F3D27A', '#FBE3A6', '#E8564F', '#8ECBFF', '#7BE0A0', '#F0A9D6'];
+      // Un fuego artificial premium centrado en (0,0): halo suave + rayos largos y
+      // cortos alternados con punta + anillo externo de chispas + núcleo brillante.
+      function makeBurst(R, col){
+        let s = '<circle cx="0" cy="0" r="' + (R*0.92).toFixed(1) + '" fill="' + col + '" opacity="0.1"/>';
+        const N = 24;
+        for (let k = 0; k < N; k++){
+          const a = (k / N) * Math.PI * 2, long = (k % 2 === 0);
+          const rr = long ? R : R*0.58;
+          const x2 = (Math.cos(a)*rr).toFixed(1), y2 = (Math.sin(a)*rr).toFixed(1);
+          const xi = (Math.cos(a)*R*0.30).toFixed(1), yi = (Math.sin(a)*R*0.30).toFixed(1);
+          s += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="' + (long?1.3:0.9) + '" stroke-linecap="round" opacity="' + (long?1:0.8) + '"/>';
+          s += '<circle cx="' + x2 + '" cy="' + y2 + '" r="' + (long?1.5:1.0) + '" fill="' + col + '"/>';
+        }
+        const M = 12;
+        for (let k = 0; k < M; k++){
+          const a = ((k + 0.5) / M) * Math.PI * 2, rr = R*1.24;
+          s += '<circle cx="' + (Math.cos(a)*rr).toFixed(1) + '" cy="' + (Math.sin(a)*rr).toFixed(1) + '" r="0.9" fill="' + col + '" opacity="0.85"/>';
+        }
+        s += '<circle cx="0" cy="0" r="2.6" fill="#FFFDF6"/><circle cx="0" cy="0" r="1.3" fill="' + col + '"/>';
+        return s;
+      }
+      // posición (fracción de la tarjeta), color, radio, duración, desfase y si queda fijo
       const BURSTS = [
-        { fx:0.24, fy:0.30, c:0, R:16, bd:'2.9s', dl:'0s'    },
-        { fx:0.73, fy:0.25, c:1, R:14, bd:'3.2s', dl:'-1.1s' },
-        { fx:0.86, fy:0.55, c:2, R:12, bd:'2.6s', dl:'-1.9s' },
-        { fx:0.45, fy:0.19, c:3, R:11, bd:'3.0s', dl:'-0.6s' },
+        { fx:0.22, fy:0.24, c:0, R:26, bd:'3.6s', dl:'-0.2s', steady:true },
+        { fx:0.80, fy:0.18, c:3, R:22, bd:'3.9s', dl:'-1.7s', steady:true },
+        { fx:0.54, fy:0.37, c:1, R:29, bd:'4.2s', dl:'-0.9s', steady:true },
+        { fx:0.38, fy:0.14, c:2, R:16, bd:'2.9s', dl:'0s'    },
+        { fx:0.90, fy:0.44, c:4, R:18, bd:'3.2s', dl:'-1.1s' },
+        { fx:0.12, fy:0.48, c:5, R:15, bd:'2.7s', dl:'-1.9s' },
+        { fx:0.70, fy:0.60, c:0, R:19, bd:'3.4s', dl:'-0.5s' },
       ];
       let html = '';
       BURSTS.forEach(b => {
-        const col = COLORS[b.c];
-        let rays = '';
-        const N = 12;
-        for (let k = 0; k < N; k++){
-          const a = (k / N) * Math.PI * 2;
-          const x2 = (Math.cos(a)*b.R).toFixed(1), y2 = (Math.sin(a)*b.R).toFixed(1);
-          const xi = (Math.cos(a)*b.R*0.42).toFixed(1), yi = (Math.sin(a)*b.R*0.42).toFixed(1);
-          rays += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="1.1" stroke-linecap="round"/>';
-          rays += '<circle cx="' + x2 + '" cy="' + y2 + '" r="1.3" fill="' + col + '"/>';
-        }
-        rays += '<circle cx="0" cy="0" r="1.6" fill="#FBF4E2"/>';
+        const burst = makeBurst(b.R, COLORS[b.c]);
         const inner = reduce
-          ? '<g transform="scale(0.8)" style="opacity:.9">' + rays + '</g>'
-          : '<g class="nye-fw" style="--bd:' + b.bd + ';--bdl:' + b.dl + '">' + rays + '</g>';
+          ? '<g transform="scale(0.9)" style="opacity:.92">' + burst + '</g>'
+          : '<g class="' + (b.steady ? 'nye-steady' : 'nye-fw') + '" style="--bd:' + b.bd + ';--bdl:' + b.dl + '">' + burst + '</g>';
         html += '<g class="nye-pos" data-fx="' + b.fx + '" data-fy="' + b.fy + '">' + inner + '</g>';
       });
       host.innerHTML = html;
