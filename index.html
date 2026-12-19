@@ -2050,11 +2050,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   // true si el día es hoy y ese horario ya empezó (no se puede reservar)
+  // Anticipación mínima para reservar: un turno que arranca dentro de este margen
+  // (en minutos) ya no se ofrece. Evita que un cliente reserve sobre la hora y le
+  // caiga de sorpresa al barbero. El barbero igual puede cargar turnos a mano desde el panel.
+  const MIN_LEAD_MIN = 30;
   function isPastToday(day, time){
     const now = new Date();
     if (!day || day.key !== localDateKey(now)) return false;
     const [h, m] = time.split(':').map(Number);
-    return h*60 + m <= now.getHours()*60 + now.getMinutes();
+    return h*60 + m <= now.getHours()*60 + now.getMinutes() + MIN_LEAD_MIN;
   }
 
   function buildDays(){
@@ -2454,7 +2458,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       if (isPastToday(pick.date, pick.time) || (taken && taken.has(pick.time))) {
         showFormError(isPastToday(pick.date, pick.time)
-          ? 'Ese horario ya pasó. Elegí otro disponible en la grilla.'
+          ? 'Ese horario ya no se puede reservar. Elegí otro disponible en la grilla.'
           : 'Justo se ocupó ese horario. Elegí otro disponible en la grilla.');
         state.time = null;
         updateTicket();
