@@ -3038,7 +3038,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           // Se muestra el ritmo de ocupación con la barra + llamado a la acción.
           card.classList.add('filling');
           numEl.textContent = '';
-          lblEl.textContent = occ >= 40 ? 'Se está llenando rápido' : 'Asegurá tu lugar antes de que se llene';
+          lblEl.textContent = occ >= 60 ? 'Se está llenando rápido' : 'Asegurá tu lugar antes de que se llene';
           barEl.style.width = Math.max(occ, 12) + '%';
           btn.disabled = false; btn.textContent = 'Reservar mi turno';
         }
