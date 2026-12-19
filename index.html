@@ -136,8 +136,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ---------- NAV ---------- */
   header.nav{
     position:fixed; top:0; left:0; right:0; z-index:100;
-    background:rgba(10,25,48,0.92);
-    backdrop-filter:blur(8px);
+    background:rgba(10,25,48,0.97);
     border-bottom:1px solid var(--line-dark);
   }
   .nav-inner{
@@ -260,9 +259,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* crest = logo de goods con gorro de Papá Noel */
   .hol-crest{ position:relative; display:block; }
   .hol-crest .hol-logo{ display:block; width:100%; height:100%; }
-  .hol-crest .hol-hat{ position:absolute; left:50%; top:-14%; width:118%; height:auto; transform:translateX(-56%) rotate(-3deg);
-    transform-origin:60% 80%; animation:holHatSway 3.6s ease-in-out 1.3s infinite; }
-  @keyframes holHatSway{ 0%,100%{ transform:translateX(-56%) rotate(-3deg);} 50%{ transform:translateX(-56%) rotate(1.5deg);} }
+  .hol-crest .hol-hat{ position:absolute; left:-24%; top:-40%; width:104%; height:auto; transform:rotate(-10deg);
+    transform-origin:bottom left; filter:drop-shadow(0 4px 7px rgba(0,0,0,.34)); animation:holHatSway 3.8s ease-in-out 1.3s infinite; }
+  @keyframes holHatSway{ 0%,100%{ transform:rotate(-10deg);} 50%{ transform:rotate(-6deg);} }
   .hol-wave{ transform-origin:50% 92%; filter:drop-shadow(0 8px 20px rgba(0,0,0,.4)) drop-shadow(0 0 22px rgba(246,228,182,.18)); }
   .hol-wave .wv{ transform-origin:50% 92%; animation:holWave 1.25s ease-in-out 2s infinite; }
   @keyframes holWave{ 0%,100%{ transform:rotate(-16deg);} 50%{ transform:rotate(16deg);} }
@@ -327,10 +326,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   /* --- Gorrito de Papá Noel en botones y en el logo de la intro (desde la semana del 15) --- */
   .has-santa-hat{ position:relative; overflow:visible; }
-  .santa-hat{ position:absolute; top:-15px; left:-7px; width:42px; height:32px; z-index:4; pointer-events:none;
-    transform:rotate(-16deg); transform-origin:bottom right; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+  .btn.has-santa-hat, .fc-btn.has-santa-hat{ overflow:visible; }   /* gana a .btn{overflow:hidden} */
+  .santa-hat{ position:absolute; top:-24px; left:-6px; width:50px; height:auto; z-index:7; pointer-events:none;
+    transform:rotate(-8deg); transform-origin:bottom left; filter:drop-shadow(0 4px 7px rgba(0,0,0,.34)); }
   .cine-crest{ position:relative; display:inline-block; }
-  .cine-crest .santa-hat{ width:48px; height:36px; top:-20px; left:-12px; }
+  .cine-crest .santa-hat{ width:70px; top:-34px; left:-20px; }
 
   /* ---- Cartel dentro de la sección Fiestas ---- */
   .hol-band{ position:relative; overflow:hidden; border-radius:6px; margin-bottom:20px;
@@ -1026,10 +1026,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @keyframes xmasGl{ 0%,100%{ opacity:.3 } 50%{ opacity:1 } }
   /* Año Nuevo: fuegos artificiales */
   .nye-fx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:4; }
-  .nye-fw{ transform-box:fill-box; transform-origin:center; animation:nyeBurst var(--bd,2.8s) ease-out infinite; animation-delay:var(--bdl,0s); }
-  @keyframes nyeBurst{ 0%{ transform:scale(.15); opacity:0 } 14%{ opacity:1 } 52%{ opacity:.9 } 100%{ transform:scale(1); opacity:0 } }
+  .nye-fw{ transform-box:fill-box; transform-origin:center; will-change:transform, opacity; animation:nyeBurst var(--bd,3s) ease-out infinite; animation-delay:var(--bdl,0s); }
+  @keyframes nyeBurst{ 0%{ transform:scale(.12); opacity:0 } 12%{ opacity:1 } 30%{ transform:scale(.92); opacity:1 } 64%{ opacity:.8 } 100%{ transform:scale(1.1); opacity:.16 } }
+  /* Fuegos "fijos": nunca desaparecen, laten suave — garantizan que cualquier captura salga llena */
+  .nye-steady{ transform-box:fill-box; transform-origin:center; will-change:transform, opacity; animation:nyeSteady var(--bd,3.6s) ease-in-out infinite; animation-delay:var(--bdl,0s); }
+  @keyframes nyeSteady{ 0%,100%{ transform:scale(.96); opacity:.7 } 50%{ transform:scale(1.04); opacity:1 } }
+  /* Año Nuevo: el logo de goods estalla de una explosión central */
+  .nye-flash, .nye-wave, .nye-rays, .nye-hero-logo{ will-change:transform, opacity; }
+  .nye-flash{ transform-box:fill-box; transform-origin:center; animation:nyeFlash 1.0s ease-out .5s both; }
+  @keyframes nyeFlash{ 0%{ transform:scale(.2); opacity:0 } 16%{ opacity:1 } 100%{ transform:scale(2.7); opacity:0 } }
+  .nye-wave{ transform-box:fill-box; transform-origin:center; animation:nyeWave 1.3s ease-out .55s both; }
+  @keyframes nyeWave{ 0%{ transform:scale(.12); opacity:0 } 20%{ opacity:.95 } 100%{ transform:scale(1.3); opacity:0 } }
+  .nye-rays{ transform-box:fill-box; transform-origin:center; animation:nyeRays 1.35s cubic-bezier(.12,.72,.24,1) .55s both; }
+  @keyframes nyeRays{ 0%{ transform:scale(.06); opacity:0 } 22%{ opacity:1 } 68%{ opacity:.92 } 100%{ transform:scale(1.12); opacity:0 } }
+  .nye-hero-logo{ transform-box:fill-box; transform-origin:center; animation:nyeHeroLogo 1.0s cubic-bezier(.18,1.42,.3,1) 1.0s both; }
+  @keyframes nyeHeroLogo{ 0%{ transform:scale(.05); opacity:0 } 44%{ opacity:1 } 100%{ transform:scale(1); opacity:1 } }
   @media (prefers-reduced-motion: reduce){
-    .xmas-flake, .xmas-star, .xmas-gleam, .nye-fw{ animation:none !important; }
+    .xmas-flake, .xmas-star, .xmas-gleam, .nye-fw, .nye-steady{ animation:none !important; }
   }
   .fc-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:22px; }
   .fc-eyebrow{ font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.16em;
@@ -1044,6 +1057,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .fc-bar{ height:4px; border-radius:2px; background:var(--paper-2); overflow:hidden; margin:18px 0 22px; }
   .fc-bar i{ display:block; height:100%; border-radius:2px; background:var(--blue-accent); transition:width .6s ease; }
   .fc-btn{ width:100%; justify-content:center; }
+  /* Toque festivo al tocar "Reservar": pop del botón + chispas doradas */
+  .fc-btn.fc-tap{ animation:fcTapPop .55s ease; }
+  @keyframes fcTapPop{ 0%{ transform:scale(1); } 30%{ transform:scale(1.045); } 100%{ transform:scale(1); } }
+  .fc-spark-layer{ position:fixed; inset:0; pointer-events:none; z-index:120; }
+  .fc-spark{ position:fixed; width:7px; height:7px; margin:-3.5px 0 0 -3.5px; border-radius:50%;
+    background:#FBF4E2; box-shadow:0 0 6px rgba(246,228,182,.9); animation:fcSpark .62s ease-out forwards; }
+  @keyframes fcSpark{ 0%{ transform:translate(0,0) scale(1); opacity:1; } 100%{ transform:translate(var(--dx,0),var(--dy,0)) scale(.2); opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .fc-btn.fc-tap{ animation:none; } }
   /* Pocos lugares: el aviso usa el mismo acento del sitio, sin colores nuevos */
   .fiesta-card.few .fc-flag{ display:inline-block; }
   .fiesta-card.few .fc-bar i{ background:var(--ink); }
@@ -1127,8 +1148,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </radialGradient>
       <linearGradient id="holRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E4B6"/><stop offset="1" stop-color="#C79A4E"/></linearGradient>
       <linearGradient id="holTrailG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6E4B6" stop-opacity="0"/><stop offset="100%" stop-color="#F6E4B6" stop-opacity=".5"/></linearGradient>
-      <filter id="holSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
-      <filter id="holNoseBlur" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+      <radialGradient id="holNoseHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF7A5B" stop-opacity=".95"/><stop offset="38%" stop-color="#FF5B4A" stop-opacity=".55"/><stop offset="100%" stop-color="#FF5B4A" stop-opacity="0"/></radialGradient>
+      <clipPath id="holMoonClip"><circle cx="896" cy="232" r="130"/></clipPath>
+      <linearGradient id="holMoonMark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBAC66"/><stop offset="1" stop-color="#A5853F"/></linearGradient>
       <g id="holDeer">
         <path d="M30 57 C20 71 12 85 5 99" stroke="#0c1222" stroke-width="4.6" fill="none" stroke-linecap="round"/>
         <path d="M39 59 C31 73 25 87 19 101" stroke="#0c1222" stroke-width="4.6" fill="none" stroke-linecap="round"/>
@@ -1147,11 +1169,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <g class="hol-stars" data-stars fill="#fff"></g>
     <circle class="hol-moonHalo" cx="896" cy="232" r="230" fill="url(#holMoonGlow)"/>
     <circle cx="896" cy="232" r="130" fill="url(#holMoon)"/>
-    <circle cx="854" cy="196" r="19" fill="#E4CC88" opacity=".42"/>
-    <circle cx="920" cy="218" r="12" fill="#E4CC88" opacity=".38"/>
-    <circle cx="888" cy="272" r="15" fill="#E4CC88" opacity=".33"/>
+    <circle cx="826" cy="186" r="15" fill="#E4CC88" opacity=".28"/>
+    <circle cx="952" cy="270" r="12" fill="#E4CC88" opacity=".24"/>
+    <!-- Emblema de goods embozado en la luna -->
+    <g clip-path="url(#holMoonClip)" opacity="0.6">
+      <g transform="translate(842,136) scale(1.8)">
+        <rect x="9" y="3" width="42" height="23" rx="7" fill="url(#holMoonMark)"/>
+        <rect x="15" y="21" width="4" height="6" fill="#8c6f34"/><rect x="23" y="21" width="4" height="6" fill="#8c6f34"/>
+        <rect x="31" y="21" width="4" height="6" fill="#8c6f34"/><rect x="39" y="21" width="4" height="6" fill="#8c6f34"/>
+        <circle cx="30" cy="40" r="13" fill="url(#holMoonMark)"/>
+        <rect x="13" y="52" width="34" height="26" rx="9" fill="url(#holMoonMark)"/>
+        <rect x="18" y="62" width="24" height="2.5" rx="1.25" fill="#8c6f34"/>
+        <rect x="18" y="68" width="16" height="2.5" rx="1.25" fill="#8c6f34"/>
+        <text x="30" y="100" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="22" fill="#9a7a38">goods</text>
+      </g>
+    </g>
     <g class="hol-fly"><g class="hol-bob">
-      <path d="M70 250 C200 250 360 250 470 250" stroke="url(#holTrailG)" stroke-width="10" fill="none" stroke-linecap="round" opacity=".5" filter="url(#holSoft)"/>
+      <path d="M70 250 C200 250 360 250 470 250" stroke="url(#holTrailG)" stroke-width="10" fill="none" stroke-linecap="round" opacity=".42"/>
       <g transform="translate(150,194)">
         <path d="M4 100 C-5 100 -7 90 4 89 L98 89 C112 89 112 102 99 103 C108 95 101 91 93 91 L8 91" fill="none" stroke="#0c1222" stroke-width="5.5" stroke-linecap="round"/>
         <path d="M16 91 C3 66 3 34 31 28 C52 24 63 29 67 35 C50 35 40 50 40 72 L42 91 Z" fill="#0c1222"/>
@@ -1171,7 +1205,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <g transform="translate(490,186) scale(1.0)"><use href="#holDeer"/></g>
       <g transform="translate(588,182) scale(1.03)">
         <use href="#holDeer"/>
-        <circle class="hol-nose" cx="112" cy="30" r="13" fill="url(#holNoseG)" filter="url(#holNoseBlur)"/>
+        <circle class="hol-nose" cx="110" cy="29" r="14" fill="url(#holNoseHalo)"/>
         <circle class="hol-nose" cx="110" cy="29" r="3.4" fill="#FF5B4A"/>
       </g>
     </g></g>
@@ -1179,7 +1213,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Escena alternativa de Año Nuevo: cielo estrellado + fuegos artificiales (se arman por JS) -->
   <svg class="hol-sky hol-sky-nye" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <filter id="holFwGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="holLogoHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF3D4" stop-opacity=".85"/><stop offset="42%" stop-color="#F6E4B6" stop-opacity=".38"/><stop offset="100%" stop-color="#F6E4B6" stop-opacity="0"/></radialGradient>
       <radialGradient id="holCityGlow" cx="50%" cy="100%" r="72%">
         <stop offset="0" stop-color="#E9C987" stop-opacity=".30"/>
         <stop offset="46%" stop-color="#C98A3E" stop-opacity=".10"/>
@@ -1189,6 +1223,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <rect x="0" y="330" width="1280" height="390" fill="url(#holCityGlow)"/>
     <g class="hol-stars" data-stars-nye fill="#fff"></g>
     <g class="nye-cine-fw" data-fw-nye></g>
+    <g class="nye-hero" data-hero></g>
   </svg>
   <div class="hol-fx hol-fx-snow" data-snow></div>
   <div class="hol-stage hol-stage-low">
@@ -1486,39 +1521,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="hol-fx hol-fx-snow" data-snow></div>
         <div class="hol-crest">
           <svg class="hol-logo" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="9" y="3" width="42" height="23" rx="7" fill="#EEF2F7"/>
-            <rect x="15" y="21" width="4" height="6" fill="#0A1930"/><rect x="23" y="21" width="4" height="6" fill="#0A1930"/>
-            <rect x="31" y="21" width="4" height="6" fill="#0A1930"/><rect x="39" y="21" width="4" height="6" fill="#0A1930"/>
-            <circle cx="30" cy="40" r="13" fill="#EEF2F7"/>
-            <text x="30" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#0A1930">8</text>
-            <rect x="13" y="52" width="34" height="26" rx="9" fill="#EEF2F7"/>
-            <rect x="18" y="62" width="24" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
-            <rect x="18" y="68" width="16" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
+            <g transform="translate(5.4,0) scale(0.82)">
+              <rect x="9" y="3" width="42" height="23" rx="7" fill="#EEF2F7"/>
+              <rect x="15" y="21" width="4" height="6" fill="#0A1930"/><rect x="23" y="21" width="4" height="6" fill="#0A1930"/>
+              <rect x="31" y="21" width="4" height="6" fill="#0A1930"/><rect x="39" y="21" width="4" height="6" fill="#0A1930"/>
+              <circle cx="30" cy="40" r="13" fill="#EEF2F7"/>
+              <rect x="13" y="52" width="34" height="26" rx="9" fill="#EEF2F7"/>
+              <rect x="18" y="62" width="24" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
+              <rect x="18" y="68" width="16" height="2.5" rx="1.25" fill="#0A1930" opacity="0.5"/>
+            </g>
+            <text x="30" y="77" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="13" fill="#EEF2F7">goods</text>
           </svg>
-          <svg class="hol-hat" viewBox="0 0 86 62" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs><linearGradient id="holHatR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8564F"/><stop offset="1" stop-color="#B9322E"/></linearGradient></defs>
-            <path d="M14 44 C16 28 30 12 56 8 C70 6 80 12 74 22 C66 36 44 44 20 46 C16 46 13 46 14 44 Z" fill="url(#holHatR2)"/>
-            <path d="M13 43 C30 40 30 52 14 54 C8 54 7 44 13 43 Z" fill="#F6F8FB"/>
-            <ellipse cx="74" cy="12" rx="8" ry="8" fill="#F6F8FB"/>
-          </svg>
+          <img class="hol-hat" src="app/img/santa-hat.png" alt="" aria-hidden="true" draggable="false">
         </div>
         <div class="hol-band-txt">
           <div class="hol-eyebrow">goods · Barber Studio</div>
           <div class="hol-title">¡Felices Fiestas!</div>
           <div class="hol-sub">Gracias por elegirnos. <b>Nos vemos en la silla.</b></div>
         </div>
-        <svg class="hol-wave" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <g class="wv">
-            <rect x="27" y="22" width="7.2" height="34" rx="3.6" fill="#F6F8FB"/>
-            <rect x="35" y="17" width="7.4" height="39" rx="3.7" fill="#F6F8FB"/>
-            <rect x="43.2" y="19" width="7.4" height="37" rx="3.7" fill="#F6F8FB"/>
-            <rect x="51.4" y="24" width="7" height="32" rx="3.5" fill="#F6F8FB"/>
-            <rect x="25" y="44" width="36" height="26" rx="13" fill="#F6F8FB"/>
-            <path d="M26 52 C19 50 15 55 18 60 C20 63 25 64 29 63 Z" fill="#F6F8FB"/>
-            <rect x="25" y="64" width="36" height="10" rx="5" fill="#fff"/>
-            <path d="M26 72 L60 72 L57 90 C57 93 54 94 51 94 L35 94 C32 94 29 93 29 90 Z" fill="#C0352F"/>
-          </g>
-        </svg>
       </div>
 
       <div class="fiesta-cards" id="fiestaCards"></div>
@@ -1755,11 +1775,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return localDateKey(new Date()) >= '2026-12-15';
   }
   const SANTA_HAT =
-    '<svg class="santa-hat" viewBox="0 0 86 62" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
-      '<path d="M14 44 C16 28 30 12 56 8 C70 6 80 12 74 22 C66 36 44 44 20 46 C16 46 13 46 14 44 Z" fill="#D94A44"/>' +
-      '<path d="M13 43 C30 40 30 52 14 54 C8 54 7 44 13 43 Z" fill="#F6F8FB"/>' +
-      '<ellipse cx="74" cy="12" rx="8" ry="8" fill="#F6F8FB"/>' +
-    '</svg>';
+    '<img class="santa-hat" src="app/img/santa-hat.png" alt="" aria-hidden="true" draggable="false">';
   function decorateSantaHats(){
     if (!hatsActive()) return;
     // un gorrito en cada botón de la sección de turnos
@@ -1792,35 +1808,123 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   // Arma los fuegos artificiales a pantalla completa (escena de Año Nuevo)
-  function buildCineFireworks(host, reduce){
+  function buildCineFireworks(host, reduce, narrow){
     if (!host) return;
     const COLORS = ['#F3D27A', '#F6E4B6', '#FBF4E2', '#9FC3EF', '#E9A6B8'];
-    const BURSTS = [
-      { x:300,  y:206, c:0, R:58, bd:'3.0s', dl:'0s'    },
-      { x:980,  y:176, c:1, R:52, bd:'3.4s', dl:'-1.2s' },
-      { x:640,  y:138, c:2, R:64, bd:'2.7s', dl:'-0.6s' },
-      { x:180,  y:330, c:3, R:40, bd:'3.1s', dl:'-2.0s' },
-      { x:1086, y:356, c:0, R:44, bd:'2.9s', dl:'-1.6s' },
-      { x:470,  y:300, c:4, R:34, bd:'3.3s', dl:'-2.4s' },
-      { x:820,  y:326, c:1, R:46, bd:'2.8s', dl:'-0.9s' }
+    let BURSTS = [
+      { x:300,  y:206, c:0, R:58, bd:'3.4s', dl:'0s',    steady:true },
+      { x:980,  y:176, c:1, R:52, bd:'3.8s', dl:'-1.2s', steady:true },
+      { x:640,  y:132, c:2, R:66, bd:'3.2s', dl:'-0.6s' },
+      { x:180,  y:330, c:3, R:42, bd:'3.1s', dl:'-2.0s' },
+      { x:1086, y:356, c:0, R:46, bd:'2.9s', dl:'-1.6s', steady:true },
+      { x:470,  y:300, c:4, R:36, bd:'3.3s', dl:'-2.4s' },
+      { x:820,  y:326, c:1, R:48, bd:'2.8s', dl:'-0.9s' }
     ];
+    // En celular la cámara hace zoom al centro (viewBox recortado), así que los
+    // fuegos van en posiciones dedicadas dentro del cuadro visible, enmarcando el
+    // logo. Varios "fijos" para que cualquier captura salga llena.
+    if (narrow) BURSTS = [
+      { x:600, y:92,  c:2, R:46, bd:'3.4s', dl:'0s',    steady:true },
+      { x:502, y:158, c:0, R:40, bd:'3.8s', dl:'-1.2s', steady:true },
+      { x:704, y:148, c:3, R:42, bd:'3.2s', dl:'-0.6s', steady:true },
+      { x:492, y:322, c:4, R:34, bd:'3.1s', dl:'-1.8s' },
+      { x:714, y:330, c:1, R:36, bd:'2.9s', dl:'-2.3s' }
+    ];
+    const N = narrow ? 16 : 20;
+    // Un fuego premium centrado en (0,0): halo + rayos largos/cortos con punta +
+    // anillo externo de chispas + núcleo brillante.
+    function burstSvg(R, col){
+      // glow suave en dos capas (resplandor difuso que cae de a poco)
+      let s = '<circle cx="0" cy="0" r="' + (R*1.18).toFixed(1) + '" fill="' + col + '" opacity="0.05"/>'
+            + '<circle cx="0" cy="0" r="' + (R*0.72).toFixed(1) + '" fill="' + col + '" opacity="0.12"/>';
+      for (let k = 0; k < N; k++){
+        const a = (k / N) * Math.PI * 2, long = (k % 2 === 0), rr = long ? R : R*0.6;
+        const x2 = (Math.cos(a)*rr).toFixed(1), y2 = (Math.sin(a)*rr).toFixed(1);
+        const xi = (Math.cos(a)*R*0.32).toFixed(1), yi = (Math.sin(a)*R*0.32).toFixed(1);
+        s += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="' + (long?1.8:1.2) + '" stroke-linecap="round" opacity="' + (long?1:0.82) + '"/>';
+        s += '<circle cx="' + x2 + '" cy="' + y2 + '" r="' + (long?2.1:1.4) + '" fill="' + col + '"/>';
+      }
+      // estelas tipo cascada (willow): chispas que caen desde las puntas de abajo,
+      // acelerando con la gravedad y apagándose — solo en la mitad inferior.
+      const TR = 6, steps = 4;
+      for (let t = 0; t < TR; t++){
+        const a = Math.PI*0.27 + (t/(TR-1))*Math.PI*0.46; // arco inferior (~48° a ~131°)
+        const tx = Math.cos(a)*R, ty = Math.sin(a)*R;
+        for (let j = 1; j <= steps; j++){
+          const x = (tx + Math.cos(a)*R*0.12*j).toFixed(1);
+          const y = (ty + R*0.30*j + R*0.045*j*j).toFixed(1); // cae y acelera
+          const op = (0.5*(1 - j/(steps+1))).toFixed(2);
+          const rr2 = (1.4*(1 - j*0.14)).toFixed(1);
+          s += '<circle cx="' + x + '" cy="' + y + '" r="' + rr2 + '" fill="' + col + '" opacity="' + op + '"/>';
+        }
+      }
+      const M = 14;
+      for (let k = 0; k < M; k++){
+        const a = ((k + 0.5) / M) * Math.PI * 2, rr = R*1.22;
+        s += '<circle cx="' + (Math.cos(a)*rr).toFixed(1) + '" cy="' + (Math.sin(a)*rr).toFixed(1) + '" r="1.3" fill="' + col + '" opacity="0.85"/>';
+      }
+      s += '<circle cx="0" cy="0" r="3.4" fill="#FFFDF6"/><circle cx="0" cy="0" r="1.8" fill="' + col + '"/>';
+      return s;
+    }
     let html = '';
     BURSTS.forEach(b => {
-      const col = COLORS[b.c]; let rays = ''; const N = 16;
-      for (let k = 0; k < N; k++){
-        const a = (k / N) * Math.PI * 2;
-        const x2 = (Math.cos(a)*b.R).toFixed(1), y2 = (Math.sin(a)*b.R).toFixed(1);
-        const xi = (Math.cos(a)*b.R*0.4).toFixed(1), yi = (Math.sin(a)*b.R*0.4).toFixed(1);
-        rays += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="1.6" stroke-linecap="round"/>';
-        rays += '<circle cx="' + x2 + '" cy="' + y2 + '" r="2" fill="' + col + '"/>';
-      }
-      rays += '<circle cx="0" cy="0" r="2.4" fill="#FBF4E2"/>';
+      const burst = burstSvg(b.R, COLORS[b.c]);
       const inner = reduce
-        ? '<g transform="scale(0.85)" style="opacity:.9"><g filter="url(#holFwGlow)">' + rays + '</g></g>'
-        : '<g class="nye-fw" style="--bd:' + b.bd + ';--bdl:' + b.dl + '"><g filter="url(#holFwGlow)">' + rays + '</g></g>';
+        ? '<g transform="scale(0.9)" style="opacity:.92">' + burst + '</g>'
+        : '<g class="' + (b.steady ? 'nye-steady' : 'nye-fw') + '" style="--bd:' + b.bd + ';--bdl:' + b.dl + '">' + burst + '</g>';
       html += '<g transform="translate(' + b.x + ',' + b.y + ')">' + inner + '</g>';
     });
     host.innerHTML = html;
+  }
+
+  // El logo de goods (ícono recortadora + palabra "goods") como vector
+  function goodsLockup(main, detail, word){
+    return '<rect x="9" y="3" width="42" height="23" rx="7" fill="' + main + '"/>' +
+      '<rect x="15" y="21" width="4" height="6" fill="' + detail + '"/><rect x="23" y="21" width="4" height="6" fill="' + detail + '"/>' +
+      '<rect x="31" y="21" width="4" height="6" fill="' + detail + '"/><rect x="39" y="21" width="4" height="6" fill="' + detail + '"/>' +
+      '<circle cx="30" cy="40" r="13" fill="' + main + '"/>' +
+      '<rect x="13" y="52" width="34" height="26" rx="9" fill="' + main + '"/>' +
+      '<rect x="18" y="62" width="24" height="2.5" rx="1.25" fill="' + detail + '"/>' +
+      '<rect x="18" y="68" width="16" height="2.5" rx="1.25" fill="' + detail + '"/>' +
+      '<text x="30" y="100" text-anchor="middle" font-family="&apos;Baloo 2&apos;, sans-serif" font-weight="800" font-size="22" fill="' + word + '">goods</text>';
+  }
+  // Explosión central de la que "salta" el logo de goods (escena de Año Nuevo)
+  function buildNyeHero(host, reduce){
+    if (!host) return;
+    const cx = 640, cy = 300;
+    const Rlong = 174, Rshort = 106, N = 24, M = 16;
+    let longRays = '', shortRays = '';
+    for (let k = 0; k < N; k++){
+      const a = (k / N) * Math.PI * 2;
+      const x2 = (Math.cos(a)*Rlong).toFixed(1), y2 = (Math.sin(a)*Rlong).toFixed(1);
+      const xi = (Math.cos(a)*Rlong*0.34).toFixed(1), yi = (Math.sin(a)*Rlong*0.34).toFixed(1);
+      const col = (k % 2 === 0) ? '#F3D27A' : '#FBF4E2';
+      longRays += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="2.4" stroke-linecap="round"/>';
+      longRays += '<circle cx="' + x2 + '" cy="' + y2 + '" r="2.8" fill="' + col + '"/>';
+    }
+    for (let k = 0; k < M; k++){
+      const a = ((k + 0.5) / M) * Math.PI * 2;
+      const x2 = (Math.cos(a)*Rshort).toFixed(1), y2 = (Math.sin(a)*Rshort).toFixed(1);
+      const xi = (Math.cos(a)*Rshort*0.2).toFixed(1), yi = (Math.sin(a)*Rshort*0.2).toFixed(1);
+      shortRays += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#FFE9A8" stroke-width="4.2" stroke-linecap="round"/>';
+    }
+    const flash = '<circle r="50" fill="#FFF7E6"/><circle r="24" fill="#FFFFFF"/>';
+    const wave  = '<circle r="150" fill="none" stroke="#F6E4B6" stroke-width="3.4"/>';
+    // Glow con gradiente (sin filtro SVG) para que escalar el logo no cueste repintar cada frame.
+    const logoInner = '<circle cx="' + cx + '" cy="' + (cy+4) + '" r="150" fill="url(#holLogoHalo)"/>' +
+      '<g transform="translate(' + (cx-63) + ',' + (cy-110) + ') scale(2.1)">' + goodsLockup('#FBF4E2', '#CBA24F', '#FBF4E2') + '</g>';
+    if (reduce){
+      host.innerHTML =
+        '<g transform="translate(' + cx + ',' + cy + ')" opacity=".6">' + shortRays + longRays + '</g>' + logoInner;
+    } else {
+      host.innerHTML =
+        '<g transform="translate(' + cx + ',' + cy + ')">' +
+          '<g class="nye-wave">' + wave + '</g>' +
+          '<g class="nye-rays">' + shortRays + longRays + '</g>' +
+          '<g class="nye-flash">' + flash + '</g>' +
+        '</g>' +
+        '<g class="nye-hero-logo">' + logoInner + '</g>';
+    }
   }
 
   let holBusy = false;
@@ -1828,10 +1932,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const hol = document.getElementById('holidayIntro');
     if (!hol || holBusy) { if (onDone) onDone(); return; }
     const isNye = variant === 'nye';
-    // El saludo cinematográfico se muestra una sola vez por visita y por fecha;
-    // después va directo a elegir horario.
-    const seenKey = isNye ? 'hol_greet_seen_nye' : 'hol_greet_seen_xmas';
-    try { if (sessionStorage.getItem(seenKey) === '1') { if (onDone) onDone(); return; } sessionStorage.setItem(seenKey, '1'); } catch(e){}
+    // El saludo cinematográfico se reproduce cada vez que el cliente toca
+    // "Reservar" (es corto y se puede saltar tocando la pantalla).
     holBusy = true;
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const skyX = hol.querySelector('.hol-sky:not(.hol-sky-nye)');
@@ -1846,8 +1948,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (skyN) skyN.style.display = '';
       if (ti) ti.textContent = '¡Feliz Año Nuevo!';
       if (su) su.innerHTML = 'Que tengas un gran 2027. <b>Nos vemos en la silla.</b>';
-      fillStars(hol.querySelector('[data-stars-nye]'), 80, 520);
-      buildCineFireworks(hol.querySelector('[data-fw-nye]'), reduce);
+      // Encuadre responsivo: en celular la cámara se acerca a la explosión central.
+      const narrowN = window.innerWidth < 760;
+      if (skyN){
+        skyN.setAttribute('viewBox', narrowN ? '340 30 600 600' : '0 0 1280 720');
+        skyN.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      }
+      fillStars(hol.querySelector('[data-stars-nye]'), narrowN ? 40 : 80, 520);
+      buildCineFireworks(hol.querySelector('[data-fw-nye]'), reduce, narrowN);
+      // La explosión central siempre anima: es un momento breve que el cliente
+      // dispara al tocar (no es movimiento ambiental), así se ve aunque el
+      // sistema tenga "reducir movimiento" activado.
+      buildNyeHero(hol.querySelector('[data-hero]'), false);
       const snowHost = hol.querySelector('[data-snow]'); if (snowHost) snowHost.innerHTML = ''; // sin nieve sobre los fuegos
     } else {
       if (skyN) skyN.style.display = 'none';
@@ -1919,6 +2031,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     el.onclick = dismiss;
     setTimeout(dismiss, 3200);
+  }
+
+  // Al confirmar: si la fecha reservada es de Fiestas, se premia con la
+  // cinematografía completa (Navidad con la luna / Año Nuevo con la explosión);
+  // cualquier otra fecha muestra el saludo genérico de goods.
+  function playConfirmCinematic(dateKey){
+    const backToTicket = () => {
+      const c = document.getElementById('confirmMsg');
+      if (c) c.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    };
+    // La cinematografía de Navidad premia toda la previa (21 al 24); Año Nuevo, el 31.
+    const XMAS_DAYS = ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24'];
+    if (XMAS_DAYS.indexOf(dateKey) !== -1){ runHolidayIntro(backToTicket, 'xmas'); }
+    else if (dateKey === '2026-12-31'){ runHolidayIntro(backToTicket, 'nye'); }
+    else { playThankYouCinematic(); }
   }
 
   // ============================================================
@@ -2049,11 +2176,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
   }
 
-  // true si el día es hoy y ese horario ya empezó (no se puede reservar)
   // Anticipación mínima para reservar: un turno que arranca dentro de este margen
   // (en minutos) ya no se ofrece. Evita que un cliente reserve sobre la hora y le
   // caiga de sorpresa al barbero. El barbero igual puede cargar turnos a mano desde el panel.
   const MIN_LEAD_MIN = 30;
+  // true si el día es hoy y ese horario ya empezó o arranca dentro de la anticipación mínima (no se puede reservar)
   function isPastToday(day, time){
     const now = new Date();
     if (!day || day.key !== localDateKey(now)) return false;
@@ -2486,7 +2613,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       tStatus.textContent = 'Confirmado ✓';
       confirmMsg.classList.add('show');
       bookingJustConfirmed = true;
-      playThankYouCinematic();
+      // La cinematografía premia el turno YA confirmado: si la fecha es de
+      // Fiestas, sale la escena que corresponde; si no, el saludo genérico.
+      playConfirmCinematic(pick.date.key);
       state.time = null;
       timeGrid.querySelectorAll('.chip-time').forEach(c => {
         if (c.textContent === pick.time){ c.classList.remove('active'); c.disabled = true; }
@@ -2700,6 +2829,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // ¿Se pide "reducir movimiento"? (lo usan Navidad y Año Nuevo para dejar todo quieto y visible)
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+    // Toque festivo chico al tocar "Reservar": una lluvia breve de chispas doradas
+    // desde el botón. Es decorativo y liviano (se limpia solo). No bloquea nada.
+    function festiveTap(btn){
+      if (!btn) return;
+      btn.classList.add('fc-tap');
+      setTimeout(() => btn.classList.remove('fc-tap'), 560);
+      if (reduce) return; // sin chispas si se pidió reducir movimiento
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const layer = document.createElement('div');
+      layer.className = 'fc-spark-layer';
+      for (let i = 0; i < 10; i++){
+        const s = document.createElement('span');
+        s.className = 'fc-spark';
+        const a = (i / 10) * Math.PI * 2 + Math.random() * 0.5;
+        const d = 24 + Math.random() * 26;
+        s.style.left = cx + 'px'; s.style.top = cy + 'px';
+        s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(a) * d - 10).toFixed(1) + 'px');
+        if (i % 2) s.style.background = '#F3D27A';
+        layer.appendChild(s);
+      }
+      document.body.appendChild(layer);
+      setTimeout(() => layer.remove(), 720);
+    }
+
     // Rellena el cielo de una tarjeta con estrellas (y nieve en Navidad). Si se reduce el movimiento, queda quieto.
     function fillSky(sky, withSnow){
       if (!sky) return;
@@ -2762,30 +2917,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const host = card.querySelector('.nye-bursts');
       if (!svg || !host) return;
 
-      const COLORS = ['#F3D27A', '#E8564F', '#8ECBFF', '#7BE0A0', '#F0A9D6'];
-      // posición como fracción de la tarjeta (se convierte a px en size()), color, tamaño, duración y desfase
+      const COLORS = ['#F3D27A', '#FBE3A6', '#E8564F', '#8ECBFF', '#7BE0A0', '#F0A9D6'];
+      // Un fuego artificial premium centrado en (0,0): halo suave + rayos largos y
+      // cortos alternados con punta + anillo externo de chispas + núcleo brillante.
+      function makeBurst(R, col){
+        let s = '<circle cx="0" cy="0" r="' + (R*0.92).toFixed(1) + '" fill="' + col + '" opacity="0.1"/>';
+        const N = 24;
+        for (let k = 0; k < N; k++){
+          const a = (k / N) * Math.PI * 2, long = (k % 2 === 0);
+          const rr = long ? R : R*0.58;
+          const x2 = (Math.cos(a)*rr).toFixed(1), y2 = (Math.sin(a)*rr).toFixed(1);
+          const xi = (Math.cos(a)*R*0.30).toFixed(1), yi = (Math.sin(a)*R*0.30).toFixed(1);
+          s += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="' + (long?1.3:0.9) + '" stroke-linecap="round" opacity="' + (long?1:0.8) + '"/>';
+          s += '<circle cx="' + x2 + '" cy="' + y2 + '" r="' + (long?1.5:1.0) + '" fill="' + col + '"/>';
+        }
+        const M = 12;
+        for (let k = 0; k < M; k++){
+          const a = ((k + 0.5) / M) * Math.PI * 2, rr = R*1.24;
+          s += '<circle cx="' + (Math.cos(a)*rr).toFixed(1) + '" cy="' + (Math.sin(a)*rr).toFixed(1) + '" r="0.9" fill="' + col + '" opacity="0.85"/>';
+        }
+        s += '<circle cx="0" cy="0" r="2.6" fill="#FFFDF6"/><circle cx="0" cy="0" r="1.3" fill="' + col + '"/>';
+        return s;
+      }
+      // posición (fracción de la tarjeta), color, radio, duración, desfase y si queda fijo
       const BURSTS = [
-        { fx:0.24, fy:0.30, c:0, R:16, bd:'2.9s', dl:'0s'    },
-        { fx:0.73, fy:0.25, c:1, R:14, bd:'3.2s', dl:'-1.1s' },
-        { fx:0.86, fy:0.55, c:2, R:12, bd:'2.6s', dl:'-1.9s' },
-        { fx:0.45, fy:0.19, c:3, R:11, bd:'3.0s', dl:'-0.6s' },
+        { fx:0.22, fy:0.24, c:0, R:26, bd:'3.6s', dl:'-0.2s', steady:true },
+        { fx:0.80, fy:0.18, c:3, R:22, bd:'3.9s', dl:'-1.7s', steady:true },
+        { fx:0.54, fy:0.37, c:1, R:29, bd:'4.2s', dl:'-0.9s', steady:true },
+        { fx:0.38, fy:0.14, c:2, R:16, bd:'2.9s', dl:'0s'    },
+        { fx:0.90, fy:0.44, c:4, R:18, bd:'3.2s', dl:'-1.1s' },
+        { fx:0.12, fy:0.48, c:5, R:15, bd:'2.7s', dl:'-1.9s' },
+        { fx:0.70, fy:0.60, c:0, R:19, bd:'3.4s', dl:'-0.5s' },
       ];
       let html = '';
       BURSTS.forEach(b => {
-        const col = COLORS[b.c];
-        let rays = '';
-        const N = 12;
-        for (let k = 0; k < N; k++){
-          const a = (k / N) * Math.PI * 2;
-          const x2 = (Math.cos(a)*b.R).toFixed(1), y2 = (Math.sin(a)*b.R).toFixed(1);
-          const xi = (Math.cos(a)*b.R*0.42).toFixed(1), yi = (Math.sin(a)*b.R*0.42).toFixed(1);
-          rays += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="1.1" stroke-linecap="round"/>';
-          rays += '<circle cx="' + x2 + '" cy="' + y2 + '" r="1.3" fill="' + col + '"/>';
-        }
-        rays += '<circle cx="0" cy="0" r="1.6" fill="#FBF4E2"/>';
+        const burst = makeBurst(b.R, COLORS[b.c]);
         const inner = reduce
-          ? '<g transform="scale(0.8)" style="opacity:.9"><g filter="url(#nyeGlow)">' + rays + '</g></g>'
-          : '<g class="nye-fw" style="--bd:' + b.bd + ';--bdl:' + b.dl + '"><g filter="url(#nyeGlow)">' + rays + '</g></g>';
+          ? '<g transform="scale(0.9)" style="opacity:.92">' + burst + '</g>'
+          : '<g class="' + (b.steady ? 'nye-steady' : 'nye-fw') + '" style="--bd:' + b.bd + ';--bdl:' + b.dl + '">' + burst + '</g>';
         html += '<g class="nye-pos" data-fx="' + b.fx + '" data-fy="' + b.fy + '">' + inner + '</g>';
       });
       host.innerHTML = html;
@@ -2809,16 +2978,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       card.querySelector('.fc-btn').addEventListener('click', () => {
         const btn = card.querySelector('.fc-btn');
         if (btn && btn.disabled) return;
-        // Al elegir un día de Fiestas: reproducimos la cinematografía (Papá Noel volando)
-        // y, al cerrarse, bajamos a la reserva con ese día ya seleccionado.
-        const goToBooking = () => {
-          const sec = document.getElementById('turnos');
-          if (sec) sec.scrollIntoView({ behavior:'smooth' });
-          const chip = datePicker.querySelector('.chip-date[data-key="' + key + '"]');
-          if (chip){ chip.click(); setTimeout(() => chip.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' }), 350); }
-        };
-        const variant = card.classList.contains('nye') ? 'nye' : 'xmas';
-        runHolidayIntro(goToBooking, variant);
+        // Un toque festivo chico (chispas) y bajamos directo a la reserva con ese
+        // día ya elegido. La cinematografía completa ahora premia la CONFIRMACIÓN.
+        festiveTap(btn);
+        const sec = document.getElementById('turnos');
+        if (sec) sec.scrollIntoView({ behavior:'smooth' });
+        const chip = datePicker.querySelector('.chip-date[data-key="' + key + '"]');
+        if (chip){ chip.click(); setTimeout(() => chip.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' }), 350); }
       });
     });
     decorateSantaHats(); // gorritos en los botones de Fiestas (si está activo)
@@ -2930,24 +3096,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* ---------- Barra de progreso + el inicio se aleja suave al bajar ---------- */
   const bar = document.querySelector('.scroll-progress');
   const heroInner = hero && hero.querySelector('.hero-inner');
-  let ticking = false;
+  let ticking = false, docMax = 0, heroH = 0;
+  // Se miden una vez (y al redimensionar), no en cada frame de scroll: así el
+  // scroll no fuerza un reflow por cuadro y va fluido en todos los dispositivos.
+  function recalcMetrics(){
+    docMax = document.documentElement.scrollHeight - window.innerHeight;
+    heroH = hero ? hero.offsetHeight : 0;
+  }
   function onScroll(){
     const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
-    if (heroInner && !reduced){
-      const h = hero.offsetHeight;
-      if (y < h){
-        heroInner.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
-        heroInner.style.opacity = String(Math.max(0, 1 - y / (h * 0.85)).toFixed(3));
-      }
+    if (bar) bar.style.transform = 'scaleX(' + (docMax > 0 ? Math.min(1, y / docMax) : 0) + ')';
+    if (heroInner && !reduced && y < heroH){
+      heroInner.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
+      heroInner.style.opacity = String(Math.max(0, 1 - y / (heroH * 0.85)).toFixed(3));
     }
     ticking = false;
   }
   window.addEventListener('scroll', () => {
     if (!ticking){ ticking = true; requestAnimationFrame(onScroll); }
   }, {passive:true});
-  onScroll();
+  window.addEventListener('resize', recalcMetrics, {passive:true});
+  window.addEventListener('load', recalcMetrics);
+  // Recalcular cuando el contenido dinámico (tarjetas de Fiestas, etc.) cambia la altura.
+  [400, 1200, 2500].forEach(ms => setTimeout(recalcMetrics, ms));
+  recalcMetrics(); onScroll();
 
   /* ---------- Galería a pantalla completa ---------- */
   const lb = document.getElementById('lightbox');
