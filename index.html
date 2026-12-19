@@ -1812,31 +1812,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (!host) return;
     const COLORS = ['#F3D27A', '#F6E4B6', '#FBF4E2', '#9FC3EF', '#E9A6B8'];
     let BURSTS = [
-      { x:300,  y:206, c:0, R:58, bd:'3.0s', dl:'0s'    },
-      { x:980,  y:176, c:1, R:52, bd:'3.4s', dl:'-1.2s' },
-      { x:640,  y:138, c:2, R:64, bd:'2.7s', dl:'-0.6s' },
-      { x:180,  y:330, c:3, R:40, bd:'3.1s', dl:'-2.0s' },
-      { x:1086, y:356, c:0, R:44, bd:'2.9s', dl:'-1.6s' },
-      { x:470,  y:300, c:4, R:34, bd:'3.3s', dl:'-2.4s' },
-      { x:820,  y:326, c:1, R:46, bd:'2.8s', dl:'-0.9s' }
+      { x:300,  y:206, c:0, R:58, bd:'3.4s', dl:'0s',    steady:true },
+      { x:980,  y:176, c:1, R:52, bd:'3.8s', dl:'-1.2s', steady:true },
+      { x:640,  y:132, c:2, R:66, bd:'3.2s', dl:'-0.6s' },
+      { x:180,  y:330, c:3, R:42, bd:'3.1s', dl:'-2.0s' },
+      { x:1086, y:356, c:0, R:46, bd:'2.9s', dl:'-1.6s', steady:true },
+      { x:470,  y:300, c:4, R:36, bd:'3.3s', dl:'-2.4s' },
+      { x:820,  y:326, c:1, R:48, bd:'2.8s', dl:'-0.9s' }
     ];
-    // En celular menos fuegos y menos rayos: igual de lindo, mucho más estable.
-    if (narrow) BURSTS = [BURSTS[2], BURSTS[0], BURSTS[4], BURSTS[5]];
-    const N = narrow ? 10 : 16;
+    // En celular la cámara hace zoom al centro (viewBox recortado), así que los
+    // fuegos van en posiciones dedicadas dentro del cuadro visible, enmarcando el
+    // logo. Varios "fijos" para que cualquier captura salga llena.
+    if (narrow) BURSTS = [
+      { x:600, y:92,  c:2, R:46, bd:'3.4s', dl:'0s',    steady:true },
+      { x:502, y:158, c:0, R:40, bd:'3.8s', dl:'-1.2s', steady:true },
+      { x:704, y:148, c:3, R:42, bd:'3.2s', dl:'-0.6s', steady:true },
+      { x:492, y:322, c:4, R:34, bd:'3.1s', dl:'-1.8s' },
+      { x:714, y:330, c:1, R:36, bd:'2.9s', dl:'-2.3s' }
+    ];
+    const N = narrow ? 16 : 20;
+    // Un fuego premium centrado en (0,0): halo + rayos largos/cortos con punta +
+    // anillo externo de chispas + núcleo brillante.
+    function burstSvg(R, col){
+      let s = '<circle cx="0" cy="0" r="' + (R*0.9).toFixed(1) + '" fill="' + col + '" opacity="0.1"/>';
+      for (let k = 0; k < N; k++){
+        const a = (k / N) * Math.PI * 2, long = (k % 2 === 0), rr = long ? R : R*0.6;
+        const x2 = (Math.cos(a)*rr).toFixed(1), y2 = (Math.sin(a)*rr).toFixed(1);
+        const xi = (Math.cos(a)*R*0.32).toFixed(1), yi = (Math.sin(a)*R*0.32).toFixed(1);
+        s += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="' + (long?1.8:1.2) + '" stroke-linecap="round" opacity="' + (long?1:0.82) + '"/>';
+        s += '<circle cx="' + x2 + '" cy="' + y2 + '" r="' + (long?2.1:1.4) + '" fill="' + col + '"/>';
+      }
+      const M = 14;
+      for (let k = 0; k < M; k++){
+        const a = ((k + 0.5) / M) * Math.PI * 2, rr = R*1.22;
+        s += '<circle cx="' + (Math.cos(a)*rr).toFixed(1) + '" cy="' + (Math.sin(a)*rr).toFixed(1) + '" r="1.3" fill="' + col + '" opacity="0.85"/>';
+      }
+      s += '<circle cx="0" cy="0" r="3.4" fill="#FFFDF6"/><circle cx="0" cy="0" r="1.8" fill="' + col + '"/>';
+      return s;
+    }
     let html = '';
     BURSTS.forEach(b => {
-      const col = COLORS[b.c]; let rays = '';
-      for (let k = 0; k < N; k++){
-        const a = (k / N) * Math.PI * 2;
-        const x2 = (Math.cos(a)*b.R).toFixed(1), y2 = (Math.sin(a)*b.R).toFixed(1);
-        const xi = (Math.cos(a)*b.R*0.4).toFixed(1), yi = (Math.sin(a)*b.R*0.4).toFixed(1);
-        rays += '<line x1="' + xi + '" y1="' + yi + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="1.6" stroke-linecap="round"/>';
-        rays += '<circle cx="' + x2 + '" cy="' + y2 + '" r="2" fill="' + col + '"/>';
-      }
-      rays += '<circle cx="0" cy="0" r="2.4" fill="#FBF4E2"/>';
+      const burst = burstSvg(b.R, COLORS[b.c]);
       const inner = reduce
-        ? '<g transform="scale(0.85)" style="opacity:.9">' + rays + '</g>'
-        : '<g class="nye-fw" style="--bd:' + b.bd + ';--bdl:' + b.dl + '">' + rays + '</g>';
+        ? '<g transform="scale(0.9)" style="opacity:.92">' + burst + '</g>'
+        : '<g class="' + (b.steady ? 'nye-steady' : 'nye-fw') + '" style="--bd:' + b.bd + ';--bdl:' + b.dl + '">' + burst + '</g>';
       html += '<g transform="translate(' + b.x + ',' + b.y + ')">' + inner + '</g>';
     });
     host.innerHTML = html;
@@ -2006,7 +2025,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const c = document.getElementById('confirmMsg');
       if (c) c.scrollIntoView({ behavior:'smooth', block:'nearest' });
     };
-    if (dateKey === '2026-12-24'){ runHolidayIntro(backToTicket, 'xmas'); }
+    // La cinematografía de Navidad premia toda la previa (21 al 24); Año Nuevo, el 31.
+    const XMAS_DAYS = ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24'];
+    if (XMAS_DAYS.indexOf(dateKey) !== -1){ runHolidayIntro(backToTicket, 'xmas'); }
     else if (dateKey === '2026-12-31'){ runHolidayIntro(backToTicket, 'nye'); }
     else { playThankYouCinematic(); }
   }
