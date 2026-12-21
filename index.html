@@ -1075,15 +1075,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* Gancho (pocos lugares / llenándose): el mensaje en dorado y con peso, para que empuje */
   .xmas.few .fc-unit, .nye.few .fc-unit, .xmas.filling .fc-unit, .nye.filling .fc-unit{ color:var(--fg-gold); font-weight:700; font-size:16px; }
 
-  /* Las fechas de Fiestas se destacan en el selector de días, con el acento del sitio */
-  .date-picker:has(.chip-date.holiday){ padding-top:16px; } /* espacio para la etiqueta, solo si hay fechas de Fiestas */
-  .chip-date.holiday{ position:relative; border-color:var(--blue-accent); box-shadow:inset 0 0 0 1px var(--blue-accent); }
+  /* Las fechas de Fiestas se destacan en el selector de días con el dorado de la marca */
+  .date-picker:has(.chip-date.holiday){ padding-top:17px; } /* espacio para la etiqueta, solo si hay fechas de Fiestas */
+  .chip-date.holiday{
+    position:relative; border-color:var(--fg-gold);
+    background:linear-gradient(110deg, #FFFDF7 0%, #FAF0D6 38%, #FFF8E6 50%, #FAF0D6 62%, #FFFDF7 100%);
+    background-size:220% 100%;
+    box-shadow:inset 0 0 0 1px var(--fg-gold), 0 7px 18px -9px rgba(201,138,62,0.6);
+    animation:fiestaShimmer 5s ease-in-out infinite;
+  }
+  @keyframes fiestaShimmer{ 0%,100%{ background-position:0 0; } 50%{ background-position:100% 0; } }
+  .chip-date.holiday .n{ color:#8A5E1E; }
+  .chip-date.holiday .d{ color:#A97E39; opacity:.9; }
+  .chip-date.holiday:hover{ border-color:var(--fg-gold);
+    box-shadow:inset 0 0 0 1px var(--fg-gold), 0 9px 22px -9px rgba(201,138,62,0.78); }
   .chip-date.holiday .chip-fiesta{ position:absolute; top:-9px; left:50%; transform:translateX(-50%);
-    background:var(--blue-accent); color:#fff; font-size:9px; font-weight:600; letter-spacing:0.04em;
-    padding:2px 7px; border-radius:2px; white-space:nowrap; text-transform:uppercase;
-    font-family:'JetBrains Mono',monospace; }
-  .chip-date.holiday.active{ background:var(--ink); border-color:var(--ink); }
-  .chip-date.holiday.active .chip-fiesta{ background:var(--ink); }
+    background:linear-gradient(180deg, var(--hol-gold-2), var(--fg-gold)); color:#4A3410;
+    font-size:9px; font-weight:700; letter-spacing:0.05em;
+    padding:2px 8px; border-radius:3px; white-space:nowrap; text-transform:uppercase;
+    font-family:'JetBrains Mono',monospace; box-shadow:0 2px 6px -2px rgba(201,138,62,0.7); z-index:2; }
+  .chip-date.holiday.active{
+    background:linear-gradient(165deg, var(--ink), var(--ink-2)); background-size:auto;
+    border-color:var(--fg-gold);
+    box-shadow:inset 0 0 0 1px var(--fg-gold), 0 7px 18px -9px rgba(10,25,48,0.6); animation:none; }
+  .chip-date.holiday.active .n{ color:var(--hol-gold-2); }
+  .chip-date.holiday.active .d{ color:var(--hol-gold); opacity:.85; }
+  .chip-date.holiday.active .chip-fiesta{ background:linear-gradient(180deg, var(--hol-gold-2), var(--fg-gold)); color:#4A3410; }
+  @media (prefers-reduced-motion: reduce){ .chip-date.holiday{ animation:none; } }
 </style>
 </head>
 <body>
@@ -2195,6 +2213,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function buildDays(){
     const days = [];
     const dowShort = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    // Días de Fiestas que se destacan en el selector (previa de Navidad, Navidad y Año Nuevo)
+    const FIESTAS = {
+      '2026-12-21':'Fiestas', '2026-12-22':'Fiestas', '2026-12-23':'Fiestas',
+      '2026-12-24':'Navidad', '2026-12-31':'Año Nuevo'
+    };
     let d = new Date();
     let added = 0, cursor = 0;
     while (added < 12) {
@@ -2202,11 +2225,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       cand.setDate(d.getDate() + cursor);
       cursor++;
       if (cand.getDay() === 0) continue; // domingo cerrado
+      const key = localDateKey(cand);
       days.push({
-        key: localDateKey(cand),
+        key,
         dow: dowShort[cand.getDay()],
         day: cand.getDate(),
-        month: cand.toLocaleDateString('es-AR', {month:'short'})
+        month: cand.toLocaleDateString('es-AR', {month:'short'}),
+        holiday: FIESTAS[key] || null
       });
       added++;
     }
