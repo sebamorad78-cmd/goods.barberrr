@@ -877,7 +877,7 @@
       <h4>Mi cuenta</h4>
       <p class="manual-sub" id="meLine"></p>
       <div class="acct-list">
-        <button type="button" class="acct-row" id="adminSettings"><span><b>Horarios, días bloqueados y precios</b><small>Lo que ven los clientes al reservar</small></span><em aria-hidden="true">›</em></button>
+        <button type="button" class="acct-row" id="adminSettings"><span><b id="adminSettingsTitle">Horarios, días bloqueados y precios</b><small id="adminSettingsSub">Lo que ven los clientes al reservar</small></span><em aria-hidden="true">›</em></button>
         <button type="button" class="acct-row" id="adminExport"><span><b>Descargar Excel</b><small>Todos los turnos, por barbero</small></span><em aria-hidden="true">↓</em></button>
       </div>
       <h5>Avisos en este celular</h5>
@@ -900,7 +900,7 @@
       <button type="button" class="back-link" id="settingsBack">‹ Mi cuenta</button>
       <p class="manual-sub">Lo que guardes acá se aplica en la página al instante: los clientes solo ven los horarios en que cada barbero atiende.</p>
 
-      <h5>Horario de cada barbero</h5>
+      <h5 id="schedHeading">Horario de cada barbero</h5>
       <div class="sched-wrap"><table class="sched-table" id="schedTable"></table></div>
       <p class="manual-hint" id="schedHint"></p>
       <div class="manual-actions">
@@ -911,22 +911,24 @@
       <p class="manual-sub">Feriados, vacaciones o un barbero que falta. Ese día no se va a poder reservar.</p>
       <div class="block-form">
         <div class="field"><label for="bDate">Día</label><input type="date" id="bDate"></div>
-        <div class="field"><label for="bBarber">Quién</label><select id="bBarber"></select></div>
+        <div class="field" id="bBarberField"><label for="bBarber">Quién</label><select id="bBarber"></select></div>
         <div class="field"><label for="bReason">Motivo (solo lo ves vos)</label><input id="bReason" maxlength="60" placeholder="Ej: feriado, vacaciones"></div>
         <button type="button" class="btn dark" id="bSave" style="justify-content:center;">Bloquear</button>
       </div>
       <p class="manual-hint" id="blockHint"></p>
       <div class="block-list" id="blockList"></div>
 
-      <h5>Precios y porcentajes</h5>
-      <p class="manual-sub">El precio se completa solo al marcar un turno como atendido (se puede corregir en cada turno). El porcentaje es lo que se lleva cada barbero de lo que corta; el resto va al local.</p>
-      <div class="money-form">
-        <div class="money-col" id="priceFields"></div>
-        <div class="money-col" id="shareFields"></div>
-      </div>
-      <p class="manual-hint" id="moneyHint"></p>
-      <div class="manual-actions">
-        <button type="button" class="btn dark" id="moneySave">Guardar precios y porcentajes</button>
+      <div id="moneySection">
+        <h5>Precios y porcentajes</h5>
+        <p class="manual-sub">El precio se completa solo al marcar un turno como atendido (se puede corregir en cada turno). El porcentaje es lo que se lleva cada barbero de lo que corta; el resto va al local.</p>
+        <div class="money-form">
+          <div class="money-col" id="priceFields"></div>
+          <div class="money-col" id="shareFields"></div>
+        </div>
+        <p class="manual-hint" id="moneyHint"></p>
+        <div class="manual-actions">
+          <button type="button" class="btn dark" id="moneySave">Guardar precios y porcentajes</button>
+        </div>
       </div>
     </section>
 
@@ -1115,7 +1117,11 @@
     } catch(e){ ME = null; }
     const limited = ME && ME.role === 'barbero';
     adminBarberFilter = ME && ME.barber ? ME.barber : 'all';
-    document.getElementById('adminSettings').hidden = limited;
+    // Ajustes: visible para todos. El barbero solo maneja SU horario y SUS días
+    // (la caja/precios queda oculta); el dueño ve todo.
+    document.getElementById('adminSettings').hidden = false;
+    document.getElementById('adminSettingsTitle').textContent = limited ? 'Mis horarios y días bloqueados' : 'Horarios, días bloqueados y precios';
+    document.getElementById('adminSettingsSub').textContent = limited ? 'Tu agenda: cuándo atendés y qué días cerrás' : 'Lo que ven los clientes al reservar';
     adminExport.hidden = limited;
   }
   const myName = () => ME && ME.barber ? ((BARBERS.find(b => b.id === ME.barber) || {}).name || '') : '';
@@ -1993,11 +1999,14 @@
   function timeSelect(value){
     return '<select>' + HOUR_OPTIONS.map(t => '<option' + (t === value ? ' selected' : '') + '>' + t + '</option>').join('') + '</select>';
   }
+  // En Ajustes, el barbero solo ve/edita su propia columna; el dueño, todas.
+  const settingsBarbers = () => (ME && ME.role === 'barbero' && ME.barber) ? BARBERS.filter(b => b.id === ME.barber) : BARBERS;
   function renderSchedTable(){
-    let html = '<tr><th></th>' + BARBERS.map(b => '<th>' + escapeHtml(b.name) + '</th>').join('') + '</tr>';
+    const cols = settingsBarbers();
+    let html = '<tr><th></th>' + cols.map(b => '<th>' + escapeHtml(b.name) + '</th>').join('') + '</tr>';
     SCHED_DAYS.forEach(day => {
       html += '<tr><td class="day">' + day + '</td>';
-      BARBERS.forEach(b => {
+      cols.forEach(b => {
         const r = (SCHEDULE[day] || {})[b.id];
         html += '<td><div class="sched-cell' + (r ? '' : ' off') + '" data-day="' + day + '" data-barber="' + b.id + '">' +
           '<label><input type="checkbox"' + (r ? ' checked' : '') + '> Atiende</label>' +
@@ -2024,10 +2033,13 @@
     if (bad){ hintIn(schedHint, 'Revisá ' + bad + ': la hora de salida tiene que ser después de la de entrada.', true); return; }
     schedSave.disabled = true; schedSave.textContent = 'Guardando…';
     try {
-      const { error } = await withTimeout(supabase.from('goods_settings').upsert({ id: true, schedule: next, updated_at: new Date().toISOString() }));
+      // Guardado seguro: el dueño reemplaza toda la grilla; el barbero solo fusiona
+      // su propia franja (la función en la base no deja tocar la de los demás).
+      const { data, error } = await withTimeout(supabase.rpc('goods_set_my_schedule', { payload: next }));
       if (error) throw error;
+      const merged = (data && typeof data === 'object') ? data : next;
       Object.keys(SCHEDULE).forEach(k => delete SCHEDULE[k]);
-      Object.assign(SCHEDULE, next);
+      Object.assign(SCHEDULE, merged);
       hintIn(schedHint, '✓ Horarios guardados. Ya se ven en la página.');
       renderToday();
     } catch(err){
@@ -2038,16 +2050,34 @@
     }
   });
 
-  bBarber.innerHTML = '<option value="">Todo el local</option>' + BARBERS.map(b => '<option value="' + b.id + '">Solo ' + escapeHtml(b.name) + '</option>').join('');
+  // "Quién" bloquear: el dueño elige; el barbero queda fijo en sí mismo.
+  function renderBlockBarberOptions(){
+    const limited = ME && ME.role === 'barbero' && ME.barber;
+    if (limited){
+      bBarber.innerHTML = '<option value="' + ME.barber + '">Solo ' + escapeHtml(myName()) + '</option>';
+      bBarber.value = ME.barber;
+      document.getElementById('bBarberField').hidden = true;
+    } else {
+      bBarber.innerHTML = '<option value="">Todo el local</option>' + BARBERS.map(b => '<option value="' + b.id + '">Solo ' + escapeHtml(b.name) + '</option>').join('');
+      document.getElementById('bBarberField').hidden = false;
+    }
+  }
+  renderBlockBarberOptions();
   function renderBlockList(){
-    if (!BLOCKS.length){ blockList.innerHTML = '<p class="admin-empty" style="padding:10px 0;">No hay días bloqueados.</p>'; return; }
+    const limited = ME && ME.role === 'barbero' && ME.barber;
+    // El barbero ve sus propios bloqueos y los del local entero (que también lo afectan).
+    const visible = limited ? BLOCKS.filter(b => !b.barber_id || b.barber_id === ME.barber) : BLOCKS;
+    if (!visible.length){ blockList.innerHTML = '<p class="admin-empty" style="padding:10px 0;">No hay días bloqueados.</p>'; return; }
     blockList.innerHTML = '';
-    BLOCKS.forEach(b => {
+    visible.forEach(b => {
       const who = b.barber_id ? 'Solo ' + ((BARBERS.find(x => x.id === b.barber_id) || {}).name || b.barber_id) : 'Todo el local';
       const row = document.createElement('div');
       row.className = 'block-item';
       row.innerHTML = '<span><span class="when">' + escapeHtml(dateLabelFor(keyToDate(b.date))) + '</span>' + escapeHtml(who) +
         (b.reason ? ' <span class="why">· ' + escapeHtml(b.reason) + '</span>' : '') + '</span>';
+      // El barbero solo puede quitar SUS bloqueos (los del local los maneja el dueño).
+      const canDelete = !limited || b.barber_id === ME.barber;
+      if (!canDelete){ blockList.appendChild(row); return; }
       const del = document.createElement('button');
       del.type = 'button'; del.className = 'admin-btn danger'; del.textContent = 'Quitar';
       del.addEventListener('click', async () => {
@@ -2064,7 +2094,8 @@
     });
   }
   bSave.addEventListener('click', async () => {
-    const key = bDate.value, barberId = bBarber.value || null;
+    const key = bDate.value;
+    const barberId = (ME && ME.role === 'barbero' && ME.barber) ? ME.barber : (bBarber.value || null);
     if (!key){ hintIn(blockHint, 'Elegí el día que querés bloquear.', true); return; }
     if (key < localDateKey(new Date())){ hintIn(blockHint, 'Ese día ya pasó.', true); return; }
     if (BLOCKS.some(b => b.date === key && (!b.barber_id || b.barber_id === barberId))){
@@ -2093,13 +2124,19 @@
 
   document.getElementById('settingsBack').addEventListener('click', () => setView('cuenta'));
   document.getElementById('adminSettings').addEventListener('click', () => {
+    const limited = ME && ME.role === 'barbero';
     bDate.min = localDateKey(new Date());
     if (!bDate.value) bDate.value = localDateKey(new Date());
     hintIn(schedHint, ''); hintIn(blockHint, '');
-    renderSchedTable(); renderBlockList(); renderMoneyForm(); hintIn(moneyHint, '');
+    document.getElementById('schedHeading').textContent = limited ? 'Mi horario' : 'Horario de cada barbero';
+    renderBlockBarberOptions();
+    renderSchedTable(); renderBlockList();
+    // La caja (precios y %) es solo del dueño
+    document.getElementById('moneySection').hidden = !!limited;
+    if (!limited){ renderMoneyForm(); hintIn(moneyHint, ''); }
     pushPanel.hidden = true;
     settingsPanel.hidden = false;
-    setTitle('Horarios y precios');
+    setTitle(limited ? 'Mis horarios y días' : 'Horarios y precios');
     window.scrollTo(0, 0);
   });
 
